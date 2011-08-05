@@ -3,7 +3,7 @@
 1. Install the dependencies: $ sudo apt-get install python python-twisted-web python-m2crypto python-openssl 
 2. Download the notary source: $ wget http://convergence.io/releases/server/convergence-notary-current.tar.gz 
 3. Unpack the source: $ tar zxvf convergence-notary-current.tar.gz 
-4. Enter the directory: $ cd convergence-notary-<version> 
+4. Enter the directory: $ cd convergence-notary-\<version> 
 5. Run the install script: $ sudo python ./setup.py install 
 
 ## Configuration
