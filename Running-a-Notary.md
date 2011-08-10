@@ -8,12 +8,12 @@
 
 ## Configuration
 
-1. Generate a key pair: $ convergence-gencert 
-2. Create database: $ sudo convergence-createdb 
-3. Start the server: $ sudo convergence-notary -p 80 -s 443 -c path/to/certificate.pem -k path/to/key.key 
+1. Generate a key pair: $ ./convergence-gencert.py 
+2. Create database: $ sudo ./convergence-createdb.py
+3. Start the server: $ sudo ./convergence-notary.py -p 80 -s 443 -c path/to/certificate.pem -k path/to/key.key 
 
 ## Publish
 
-1. Generate a notary bundle: $ convergence-bundle 
+1. Generate a notary bundle: $ ./convergence-bundle.py 
 2. Publish the resulting file on your website, with a .notary extension. 
 3. You're done! Anyone can use your notary by clicking on the link to your .notary file. 
