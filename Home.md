@@ -1,4 +1,4 @@
 Welcome to the Convergence wiki!
 
-* [[Running a notary]].
-* [[Notary list :  share and find notaries!]].
+* [[Running a notary]]
+* [[Notary list :  share and find notaries!]]
