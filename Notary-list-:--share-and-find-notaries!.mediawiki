@@ -26,7 +26,7 @@
 </tr>
 <tr>
 <td> notary.gunthy.be</td>
-<td><a href="https://notary.gunthy.be/be.gunthy.notary">https://notary.gunthy.be/be.gunthy.notary</a></td>
+<td><a href="http://notary.gunthy.be/be.gunthy.notary">http://notary.gunthy.be/be.gunthy.notary</a></td>
 <td>gunthy[shift+2]m0nk3y.com</td>
 </tr>
 </table>
