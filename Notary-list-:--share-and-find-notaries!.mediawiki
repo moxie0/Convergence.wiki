@@ -29,4 +29,9 @@
 <td><a href="http://notary.gunthy.be/be.gunthy.notary">http://notary.gunthy.be/be.gunthy.notary</a></td>
 <td>gunthy[shift+2]m0nk3y.com</td>
 </tr>
+<tr>
+<td>convergence.crypto.is</td>
+<td><a href="http://crypto.is/static/files/cryptodotis.notary">cryptodotis.notary</a></td>
+<td>sir[shift+2]sirvaliance.com</td>
+</tr>
 </table>
