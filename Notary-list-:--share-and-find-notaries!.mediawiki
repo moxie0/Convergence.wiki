@@ -37,7 +37,7 @@
 </tr>
 <tr>
 <td>memoricide.very.lv</td>
-<td><a href="http://memoricide.very.lv/the.notary">the.notary</a></td>
-<td>sir[shift+2]sirvaliance.com</td>
+<td><a href="http://memoricide.very.lv/the.notary">http://memoricide.very.lv/the.notary</a></td>
+<td>python[shift+2]udaff.com</td>
 </tr>
 </table>
