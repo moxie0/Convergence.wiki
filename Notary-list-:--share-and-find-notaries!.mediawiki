@@ -34,7 +34,6 @@
 <td><a href="http://crypto.is/static/files/cryptodotis.notary">cryptodotis.notary</a></td>
 <td>sir[shift+2]sirvaliance.com</td>
 </tr>
-</tr>
 <tr>
 <td>memoricide.very.lv</td>
 <td><a href="http://memoricide.very.lv/the.notary">http://memoricide.very.lv/the.notary</a></td>
