@@ -39,4 +39,9 @@
 <td><a href="http://memoricide.very.lv/the.notary">http://memoricide.very.lv/the.notary</a></td>
 <td>python[shift+2]udaff.com - DA234FE7</td>
 </tr>
+<tr>
+<td>notary.khjk.org</td>
+<td><a href="http://www.khjk.org/khjk.notary">http://www.khjk.org/khjk.notary</a></td>
+<td>pesco[shift+2]khjk.org - FFEA1913</td>
+</tr>
 </table>
