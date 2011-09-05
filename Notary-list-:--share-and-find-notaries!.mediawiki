@@ -44,4 +44,8 @@
 <td><a href="http://www.khjk.org/khjk.notary">http://www.khjk.org/khjk.notary</a></td>
 <td>pesco[shift+2]khjk.org - FFEA1913</td>
 </tr>
+<tr>
+<td>notary.syndacon.com</td>
+<td><a href="https://sites.google.com/a/syndacon.com/www/files/syndacon.notary">https://sites.google.com/a/syndacon.com/www/files/syndacon.notary</a></td>
+<td>telarian[shift+2]syndacon.com</td>
 </table>
