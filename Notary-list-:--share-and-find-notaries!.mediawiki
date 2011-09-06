@@ -54,4 +54,9 @@
 <td><a href="http://files.pew.cc/notary.pew.cc.notary">http://files.pew.cc/notary.pew.cc.notary</a></td>
 <td>notary[shift+2]pew.cc</td>
 </tr>
+<tr>
+<td>notary.bitbureauet.dk</td>
+<td><a href="https://bitbureauet.dk/bitbureauet.notary">https://bitbureauet.dk/bitbureauet.notary</a></td>
+<td>notary[shift+2]bitbureauet.dk</td>
+</tr>
 </table>
