@@ -67,6 +67,11 @@
 <td><a href="https://bitbureauet.dk/bitbureauet.notary">https://bitbureauet.dk/bitbureauet.notary</a></td>
 <td>notary[shift+2]bitbureauet.dk</td>
 </tr>
+<tr>
+<td>notary.lenss.nl</td>
+<td><a href="http://lenss.nl/lenssnl.notary">http://lenss.nl/lenssnl.notary</a></td>
+<td>notary[shift+2]lenss.nl</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
