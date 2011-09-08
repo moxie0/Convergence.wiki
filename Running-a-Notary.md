@@ -13,6 +13,6 @@
 
 ## Publish
 
-1. Generate a notary bundle: $ convergence-bundle
+1. Generate a notary bundle: $ convergence-bundle -c path/to/certificate.pem
 2. Publish the resulting file on your website, with a .notary extension. 
 3. You're done! Anyone can use your notary by clicking on the link to your .notary file. 
