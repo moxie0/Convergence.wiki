@@ -130,6 +130,14 @@
 <td>open</td>
 <td>closed</td>
 </tr>
+<tr>
+<td>notary.sigbus.net</td>
+<td><a href="http://www.sigbus.net/sigbus.notary">http://www.sigbus.net/sigbus.notary</a></td>
+<td>notary[shift+2]sigbus.net</td>
+<td>open</td>
+<td>open</td>
+<td>open</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
