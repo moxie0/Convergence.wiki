@@ -6,8 +6,8 @@
 <td>Hostname</td>
 <td>.notary File URL</td>
 <td>Operator's email</td>
-<td>Port 80</td>
-<td>Port 443</td>
+<td>HTTP Port</td>
+<td>SSL Port</td>
 <td>Port 4242</td>
 </tr>
 <tr>
@@ -55,7 +55,7 @@
 <td><a href="http://crypto.is/static/files/cryptodotis.notary">cryptodotis.notary</a></td>
 <td>sir[shift+2]sirvaliance.com</td>
 <td>open</td>
-<td>closed</td>
+<td>open</td>
 <td>open</td>
 </tr>
 <tr>
@@ -63,7 +63,7 @@
 <td><a href="http://memoricide.very.lv/the.notary">http://memoricide.very.lv/the.notary</a></td>
 <td>python[shift+2]udaff.com - DA234FE7</td>
 <td>open</td>
-<td>closed</td>
+<td>open</td>
 <td>open</td>
 </tr>
 <tr>
@@ -119,7 +119,7 @@
 <td><a href="http://notary.mrblue.name/mrblue.notary">http://notary.mrblue.name/mrblue.notary</a></td>
 <td>mrblue[shift+2]riseup.net - D78A0B28</td>
 <td>open</td>
-<td>closed</td>
+<td>open</td>
 <td>open</td>
 </tr>
 <tr>
@@ -128,7 +128,7 @@
 <td>pparadis[shift+2]palegray.net</td>
 <td>open</td>
 <td>open</td>
-<td>closed</td>
+<td>open</td>
 </tr>
 <tr>
 <td>notary.sigbus.net</td>
@@ -154,8 +154,8 @@
 <td>Hostname</td>
 <td>.notary File URL</td>
 <td>Operator's email</td>
-<td>Port 80</td>
-<td>Port 443</td>
+<td>HTTP Port</td>
+<td>SSL Port</td>
 <td>Port 4242</td>
 </tr>
 <tr>
