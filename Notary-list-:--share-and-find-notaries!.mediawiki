@@ -122,6 +122,14 @@
 <td>closed</td>
 <td>open</td>
 </tr>
+<tr>
+<td>notary.palegray.net</td>
+<td><a href="https://www.palegray.net/projects/convergence/notary.palegray.net.notary">https://www.palegray.net/projects/convergence/notary.palegray.net.notary</a></td>
+<td>pparadis[shift+2]palegray.net</td>
+<td>open</td>
+<td>open</td>
+<td>closed</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
