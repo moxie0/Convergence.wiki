@@ -179,7 +179,14 @@
 <td>open</td>
 <td>open</td>
 </tr>
-
+<tr>
+<td>tribaal.org</td>
+<td><a href="http://tribaal.org/tribaal.org.notary">http://tribaal.org/tribaal.org.notary</a></td>
+<td>tribaal[shift+2]gmail[DøT]com</td>
+<td>open (800)</td>
+<td>open (4430)</td>
+<td>open</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
@@ -198,14 +205,6 @@
 <td>pesco[shift+2]khjk.org - FFEA1913</td>
 <td>open</td>
 <td>open</td>
-<td>open</td>
-</tr>
-<tr>
-<td>tribaal.org</td>
-<td><a href="http://tribaal.org/tribaal.org.notary">http://tribaal.org/tribaal.org.notary</a></td>
-<td>tribaal[shift+2]gmail[DøT]com</td>
-<td>open (800)</td>
-<td>open (4430)</td>
 <td>open</td>
 </tr>
 </table>
