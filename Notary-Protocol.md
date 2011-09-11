@@ -1,12 +1,12 @@
 Notary servers run on 3 ports, by default this is 80, 443 and 4242.
 
-80 is just a standard HTTP proxy used for the anonymous notary proxy.
+80 is a standard HTTP proxy that will only accept CONNECT requests to destinations of port 4242, and is used for the anonymous notary proxy.
 
-443 and 4242 are the actual RESTful notary interface, running HTTPS.
-API is as follows:
-POST to `/target/<host to validate>+<port>`
-with the following in post data
-`fingerprint=<SHA1 hash fingerprint of cert for that host>`
+443 and 4242 implement the actual RESTful notary interface over HTTPS. The API is as follows:
+
+* There is one supported "noun," which is 'target', specified as `/target/<host to validate>+<port>`
+* This noun supports the POST verb for validating specific certificate fingerprints, such as `POST /target/<host to validate>+<port>` with the following post data: `fingerprint=<SHA1 hash fingerprint of the certificate to validate for that host>`
+* This noun also supports the GET verb for retrieving information about seen certificate fingerprints and timestamps, such as `GET /target/<host to validate>+<port>` 
 
 # Notary Responses
 The type of reply a notary gives is indicated by the HTTP status code.
@@ -16,6 +16,7 @@ The notary will reply with a JSON encoded list of fingerprints both on
 a successful verification and a failed verification. Other errors don't
 include this fingerprint list in the reply. The client can cache these
 fingerprints to make future requests unnecessary.
+
 The example below includes only one fingerprint, but a notary may reply
 with multiple fingerprints. The signature is valid for the same JSON data,
 with the signature and all excess spaces and newlines removed. Basically
