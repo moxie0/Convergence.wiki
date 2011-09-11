@@ -141,7 +141,7 @@
 <tr>
 <td>netomatic.de</td>
 <td><a href="http://netomatic.de/netomatic.notary">http://netomatic.de/netomatic.notary</a></td>
-<td>info@netomatic.de</td>
+<td>info[shift+2]netomatic.de - B0709737</td>
 <td>open</td>
 <td>open</td>
 <td>open</td>
