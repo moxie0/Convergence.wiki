@@ -171,6 +171,15 @@
 <td>open</td>
 </tr>
 
+<tr>
+<td>half2.nl</td>
+<td><a href="http://pippi.half2.nl/notarybundle.notary">Half2 Notary Bundle</a></td>
+<td>postmaster[shift+2]half2.nl</td>
+<td>open</td>
+<td>open</td>
+<td>open</td>
+</tr>
+
 </table>
 
 <h2>Broken Notaries</h2>
