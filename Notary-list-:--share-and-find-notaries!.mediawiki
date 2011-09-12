@@ -170,7 +170,6 @@
 <td>open</td>
 <td>open</td>
 </tr>
-
 <tr>
 <td>half2.nl</td>
 <td><a href="http://pippi.half2.nl/notarybundle.notary">Half2 Notary Bundle</a></td>
@@ -185,6 +184,14 @@
 <td>tribaal[shift+2]gmail[DøT]com</td>
 <td>open (800)</td>
 <td>open (4430)</td>
+<td>open</td>
+</tr>
+<tr>
+<td>notary.schuurman.com</td>
+<td><a href="https://secure.schuurman.com/notary/schuurman_notarybundle.notary">Schuurman Notary Bundle</a></td>
+<td>notary[shift+2]schuurman[DøT]com</td>
+<td>open (80)</td>
+<td>open (443)</td>
 <td>open</td>
 </tr>
 </table>
