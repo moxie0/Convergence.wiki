@@ -197,7 +197,7 @@
 <tr>
 <td>notary.vtcybersecurity.org</td>
 <td><a href="http://vtcybersecurity.org/static/vtcsec.notary">http://vtcybersecurity.org/static/vtcsec.notary</a></td>
-<td>notary[shift+2]vtcsec.ru/td>
+<td>notary[shift+2]vtcsec.ru</td>
 <td>open (8080)</td>
 <td>open (8043)</td>
 <td>open</td>
