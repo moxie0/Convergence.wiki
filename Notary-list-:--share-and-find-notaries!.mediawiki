@@ -197,7 +197,7 @@
 <tr>
 <td>notary.vtcybersecurity.org</td>
 <td><a href="http://vtcybersecurity.org/static/vtcsec.notary">http://vtcybersecurity.org/static/vtcsec.notary</a></td>
-<td>vtcsec.notary[shift+2] mutantmonkey[DøT]in - 6C498CA9</td>
+<td>notary[shift+2]vtcsec[DøT]ru - 6C498CA9</td>
 <td>open (8080)</td>
 <td>open (8043)</td>
 <td>open</td>
