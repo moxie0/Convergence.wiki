@@ -4,3 +4,4 @@ Welcome to the Convergence wiki!
 * [[Notary list :  share and find notaries!]]
 * [[Notary Protocol]]
 * [[Sites with broken SSL]]
+* [[Self Asserted Key Pinning]]
