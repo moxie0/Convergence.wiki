@@ -1,3 +1,11 @@
+## Rational
+
+Convergence notaries employing network perspective (the default notary strategy) are very effective at _introducing_ clients to servers.  The Convergence client then caches the server's seen certificate for future use.
+
+If the cached certificate changes in the future, the client will have to contact the notaries again.  This is effective in mitigating attacks from those who only control a partial path to the server (the vastly common case), but it would also be nice to protect against attacks by those who control the entire DNS.
+
+SAKP is an attempt to provide a more explicit mechanism for servers to assert their identity, which when combined with a secure introduction mechanism like Convergence notaries, will result in a system which protects against both local and global attackers.
+
 ## Overview
 
 Self-asserted key pinning allows an SSL site to advertise certificate requirements to connecting clients, which they must validate on subsequent connections.  These advertised certificate requirements allow a site to "pin" the certificates it is using, either by:
