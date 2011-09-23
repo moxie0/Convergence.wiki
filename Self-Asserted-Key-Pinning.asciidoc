@@ -1,4 +1,4 @@
-## Rational
+## Rationale
 
 Convergence notaries employing network perspective (the default notary strategy) are very effective at _introducing_ clients to servers.  The Convergence client then caches the server's seen certificate for future use.
 
