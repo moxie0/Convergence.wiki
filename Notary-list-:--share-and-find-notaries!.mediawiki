@@ -210,6 +210,14 @@
 <td>open (1043)</td>
 <td>open</td>
 </tr>
+<tr>
+<td>notary.wsg.no</td>
+<td><a href="http://www.watchcom.no/wsg.notary">Watchcom Notary</a></td>
+<td>ar[shift+2]watchcom.no</td>
+<td>open (80)</td>
+<td>open (443)</td>
+<td>open</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
