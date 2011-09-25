@@ -5,3 +5,4 @@ Welcome to the Convergence wiki!
 * [[Notary Protocol]]
 * [[Sites with broken SSL]]
 * [[Self Asserted Key Pinning]]
+* [[Known issues]]
