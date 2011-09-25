@@ -222,7 +222,7 @@
 <td>notary.linuxservice.no</td>
 <td><a href="http://notary.linuxservice.no/linuxservice_no.notary">
 http://notary.linuxservice.no/linuxservice_no.notary</a></td>
-<td>anders.osthus[shift+2]gmail.com</td>
+<td>notary[shift+2]linuxservice.no</td>
 <td>open (8080)</td>
 <td>open (4430)</td>
 <td>open</td>
