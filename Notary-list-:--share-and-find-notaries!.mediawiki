@@ -210,6 +210,14 @@
 <td>open (443)</td>
 <td>open</td>
 </tr>
+<tr>
+<td>notary.linuxservice.no</tr>
+<td><a href="http://notary.linuxservice.no/linuxservice_no.notary">http://notary.linuxservice.no/linuxservice_no.notary</a></td>
+<td>anders.osthus[shift+2]gmail.com</td>
+<td>open (8080)</td>
+<td>open (4430)</td>
+<td>open</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
