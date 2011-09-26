@@ -227,6 +227,14 @@ http://notary.linuxservice.no/linuxservice_no.notary</a></td>
 <td>open (4430)</td>
 <td>open</td>
 </tr>
+<tr>
+<td>freie-re.de</td>
+<td><a href="http://freie-re.de/freierede.notary">http://freie-re.de/freierede.notary</a></td>
+<td>notary[shift+2]freie-re.de</td>
+<td>open (8080)</td>
+<td>open (4430)</td>
+<td>open</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
