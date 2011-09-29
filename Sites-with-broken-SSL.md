@@ -5,3 +5,4 @@ Usually this is because their SSL webservers all have a different certificate, a
 According to Moxie's speech at BlackHat 2011, citibank.com is supposedly broken, but seems fine now.
 
 * Saferpay.com : https://www.saferpay.com/vt/Pay.asp
+* Chase Online : https://chaseonline.chase.com/
