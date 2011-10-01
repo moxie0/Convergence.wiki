@@ -235,6 +235,14 @@ http://notary.linuxservice.no/linuxservice_no.notary</a></td>
 <td>open (4430)</td>
 <td>open</td>
 </tr>
+<tr>
+<td>encroa.ch</td>
+<td><a href="https://youwillnot.encroa.ch/mynotarybundle.notary">https://youwillnot.encroa.ch/mynotarybundle.notary</a></td>
+<td>debianfreedomservers[shift+2]fastmail.fm</td>
+<td>open (81)</td>
+<td>open (4443)</td>
+<td>open</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
