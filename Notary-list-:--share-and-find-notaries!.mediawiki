@@ -243,6 +243,14 @@ http://notary.linuxservice.no/linuxservice_no.notary</a></td>
 <td>open (4443)</td>
 <td>open</td>
 </tr>
+<tr>
+<td>notary.khjk.org</td>
+<td><a href="http://www.khjk.org/khjk.notary">http://www.khjk.org/khjk.notary</a></td>
+<td>pesco[shift+2]khjk.org - FFEA1913</td>
+<td>open (4280)</td>
+<td>open (42443)</td>
+<td>open</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
@@ -254,13 +262,5 @@ http://notary.linuxservice.no/linuxservice_no.notary</a></td>
 <td>HTTP Port</td>
 <td>SSL Port</td>
 <td>Port 4242</td>
-</tr>
-<tr>
-<td>notary.khjk.org</td>
-<td><a href="http://www.khjk.org/khjk.notary">http://www.khjk.org/khjk.notary</a></td>
-<td>pesco[shift+2]khjk.org - FFEA1913</td>
-<td>open</td>
-<td>open</td>
-<td>open</td>
 </tr>
 </table>
