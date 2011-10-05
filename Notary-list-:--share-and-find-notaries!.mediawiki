@@ -59,6 +59,14 @@
 <td>open</td>
 </tr>
 <tr>
+<td>shakespeare.ccsl.carleton.ca</td>
+<td><a href="http://www.ccsl.carleton.ca/software/convergence/ccsl.notary">http://www.ccsl.carleton.ca/software/convergence/ccsl.notary</a></td>
+<td>dmccarney[shift+2]ccsl.carleton.ca</td>
+<td>open (1337)</td>
+<td>open (7331)</td>
+<td>open</td>
+</tr>
+<tr>
 <td>memoricide.very.lv</td>
 <td><a href="http://memoricide.very.lv/the.notary">http://memoricide.very.lv/the.notary</a></td>
 <td>python[shift+2]udaff.com - DA234FE7</td>
