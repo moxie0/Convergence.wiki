@@ -1,5 +1,5 @@
 <h2>Please ensure that your notary is setup correctly, and will be stable before posting here.</h2>
-<h3>If you detect a broken notary, please contact the operator as soon as possible</h3>
+<h3>Users: Only add notaries to your browser if you recognize and trust the operator of the notary.</h3>
 
 <table border=1>
 <tr>
