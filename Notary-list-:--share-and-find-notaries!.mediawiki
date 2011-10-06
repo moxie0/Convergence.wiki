@@ -259,6 +259,14 @@ http://notary.linuxservice.no/linuxservice_no.notary</a></td>
 <td>open (42443)</td>
 <td>open</td>
 </tr>
+<tr>
+<td>freedom.antagonism.org</td>
+<td><a href="http://www.antagonism.org/antagonism.notary">http://www.antagonism.org/antagonism.notary</a></td>
+<td>marlowe[shift+2]antagonism.org - A2D1E972</td>
+<td>open (80)</td>
+<td>open (443)</td>
+<td>open</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
