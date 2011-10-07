@@ -267,6 +267,15 @@ http://notary.linuxservice.no/linuxservice_no.notary</a></td>
 <td>open (443)</td>
 <td>open</td>
 </tr>
+<tr>
+<td>notary.dc585.info</td>
+<td><a href="http://dc585.info/dc585.notary">
+http://dc585.info/dc585.notary</a></td>
+<td>userdefined[at]dc585[dot]info</td>
+<td>open (8080)</td>
+<td>open (8443)</td>
+<td>open</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
