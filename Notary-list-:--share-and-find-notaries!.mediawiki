@@ -52,7 +52,15 @@
 </tr>
 <tr>
 <td>convergence.crypto.is</td>
-<td><a href="http://crypto.is/static/files/cryptodotis.notary">cryptodotis.notary</a></td>
+<td><a href="https://crypto.is/static/files/cryptodotis.notary">cryptodotis.notary</a></td>
+<td>sir[shift+2]sirvaliance.com</td>
+<td>open</td>
+<td>open</td>
+<td>open</td>
+</tr>
+<tr>
+<td>convergence2.crypto.is</td>
+<td><a href="https://crypto.is/static/files/cryptodotis2.notary">cryptodotis2.notary</a></td>
 <td>sir[shift+2]sirvaliance.com</td>
 <td>open</td>
 <td>open</td>
