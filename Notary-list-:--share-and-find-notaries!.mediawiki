@@ -302,6 +302,15 @@ http://plm44dv2mu3v632e.onion/hidden.notary</a></td>
 <td>open (443)</td>
 <td>open</td>
 </tr>
+<tr>
+<td>notary.subnet.co.za</td>
+<td><a href="http://www.subnet.co.za/subnet.notary">
+http://www.subnet.co.za/subnet.notary</a></td>
+<td>notary[shift+2]subnet.co.za</td>
+<td>open (80)</td>
+<td>open (443)</td>
+<td>open</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
