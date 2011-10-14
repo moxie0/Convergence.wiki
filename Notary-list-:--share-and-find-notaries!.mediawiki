@@ -27,6 +27,22 @@
 <td>open</td>
 </tr>
 <tr>
+<td>notary-eu.convergence.qualys.com</td>
+<td><a href="https://www.ssllabs.com/convergence/notary-eu.convergence.qualys.com.notary">https://www.ssllabs.com/convergence/notary-eu.convergence.qualys.com.notary</a></td>
+<td>convergence-notary[shift+2]qualys.com</td>
+<td>open</td>
+<td>open</td>
+<td>open</td>
+</tr>
+<tr>
+<td>notary-us.convergence.qualys.com</td>
+<td><a href="https://www.ssllabs.com/convergence/notary-us.convergence.qualys.com.notary">https://www.ssllabs.com/convergence/notary-us.convergence.qualys.com.notary</a></td>
+<td>convergence-notary[shift+2]qualys.com</td>
+<td>open</td>
+<td>open</td>
+<td>open</td>
+</tr>
+<tr>
 <td>https.to</td>
 <td><a href="https://s3-ap-northeast-1.amazonaws.com/notary/https.notary">https://s3-ap-northeast-1.amazonaws.com/notary/https.notary</a></td>
 <td>sina[shift+2]expressiontech.org - 0B47D56D</td>
