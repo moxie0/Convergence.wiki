@@ -10,33 +10,31 @@ Network perspective notaries can alert clients when certificates change, but SAK
 
 Self-asserted key pinning allows an SSL site to advertise certificate requirements to connecting clients, which they must validate on subsequent connections.  These advertised certificate requirements allow a site to "pin" the certificates it is using, either by:
 
-1. Specifying the public key of a CA which must exist in future certificate chains the client is presented with.
-2. Specifying a "meta" key which must contain a signature for future end-entity certificates the client is presented with.
+# Specifying the public key of a CA which must exist in future certificate chains the client is presented with.
+# Specifying a "meta" key which must contain a signature for future end-entity certificates the client is presented with.
 
 == Delivery Mechanism
 
 Key pinning is something that should be asserted and validated at the SSL protocol level.  In order to communicate an SAKP assertion, the server includes a "superfluous" certificate in the SSL certificate chain that it presents to the user.
 
 For instance, a normal SSL certificate chain for an end-entity such as thoughtcrime.org might look like this:
-
-<pre>
+{{{
 VeriSign Level 1
    |
    ---> VeriSign Intermediate CA
            |
            ---> www.thoughtcrime.org
-</pre>
-
+}}}
 If thoughtcrime.org were to assert SAKP rules, however, the certificate chain would look like this:
 
-<pre>
+{{{
 SAKP Certificate (self-signed)
 VeriSign Level 1
    |
    ---> VeriSign Intermediate CA
            |
            ---> www.thoughtcrime.org
-</pre>
+}}}
 
 A certificate containing SAKP information is merely included in the chain (although it is not strictly part of the chain, since it doesn't sign anything other than itself).  Clients that do not understand SAKP will simply ignore it, while clients that do understand SAKP will parse it to interpret the SAKP assertions.
 
@@ -66,24 +64,25 @@ In the future, if the site wishes to change its SAKP certificate assertions, the
 
 To recap, a SAKP certificate has this structure:
 
-* X509 Certificate
-* &nbsp;&nbsp; Version
-* &nbsp;&nbsp;Serial Number
-* &nbsp;&nbsp;Algorithm ID
-* &nbsp;&nbsp;Issuer ('SAKP')
-* &nbsp;&nbsp;Validity
-* &nbsp;&nbsp;&nbsp;&nbsp;Not Before
-* &nbsp;&nbsp;&nbsp;&nbsp;Not After
-* &nbsp;&nbsp;Subject ('SAKP')
-* &nbsp;&nbsp;Subject Public Key Info
-* &nbsp;&nbsp;&nbsp;&nbsp;Public Key Algorithm
-* &nbsp;&nbsp;&nbsp;&nbsp;Subject Public Key
-* &nbsp;&nbsp;Extensions
-* &nbsp;&nbsp;&nbsp;&nbsp;SAKP Pin - SHA384(Certificate's SubjectPublicKeyInfo)
-* &nbsp;&nbsp;&nbsp;&nbsp;SAKP Pin Break Promise - SHA384(pin_break_code)
-* &nbsp;&nbsp;&nbsp;&nbsp;SAKP Meta Signature (Optional)
-* &nbsp;&nbsp;&nbsp;&nbsp;SAKP Pin Break Codes (Optional)
-
+{{{
+X509 Certificate
+   Version
+   Serial Number
+   Algorithm ID
+   Issuer ('SAKP')
+   Validity
+      Not Before
+      Not After
+   Subject ('SAKP')
+   Subject Public Key Info
+      Public Key Algorithm
+      Subject Public Key
+   Extensions
+      SAKP Pin - SHA384(Certificate's SubjectPublicKeyInfo)
+      SAKP Pin Break Promise - SHA384(pin_break_code)
+      SAKP Meta Signature (Optional)
+      SAKP Pin Break Codes (Optional)
+}}}
 == Thanks To
 
 * Trevor Perrin for much of the heavy lifting.
