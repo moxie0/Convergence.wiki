@@ -1,4 +1,4 @@
-== TACK (Tethered Assertions For Certificate Keys)
+== TACK (Tethered Assertions for Certificate Keys)
 
 == Rationale
 
