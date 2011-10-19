@@ -12,8 +12,8 @@ Network perspective notaries can alert clients when certificates change, but TAC
 
 TACK allows an SSL site to advertise certificate requirements to connecting clients, which they must validate on subsequent connections.  These advertised certificate requirements allow a site to "pin" the certificates it is using, either by:
 
-# Specifying an "in-chain" public key which must exist in the site's certificate path.
-# Specifying an "out-of-chain" public key which must sign some in-chain public key in the site's certificate path.
+# Specifying an "in-chain" public key which must exist in the site's certificate chain.
+# Specifying an "out-of-chain" public key which must sign some public key in the site's certificate chain.
 
 == Delivery Mechanism
 
@@ -38,7 +38,7 @@ VeriSign Level 1
            ---> www.thoughtcrime.org
 }}}
 
-A certificate containing TACK information is merely included in the SSL/TLS Certificate message (although it is not strictly part of the chain, since it doesn't sign anything other than itself).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK assertions.  In the future, the TACK mechanisms have been designed so that they could be incorporated into a TLS extension, rather than a superfluous certificate.
+A certificate containing TACK information is merely included in the SSL/TLS Certificate message (it is not strictly part of the chain, since it doesn't sign anything other than itself).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK assertions.  In the future, the TACK mechanisms have been designed so that they could be incorporated into a TLS extension, rather than a superfluous certificate.
 
 == Pinning an in-chain public key
 
@@ -48,13 +48,13 @@ Once clients see this TACK assertion, they will ensure that all future end-entit
 
 == Pinning an out-of-chain public key
 
-While pinning to a CA key might be desirable to some, others might not want to directly place their trust into a single CA.  In the above example, for instance, VeriSign (or attackers who managed to compromise VeriSign) would still be capable of forging certificates for thoughtcrime.org.
+While pinning to a CA key might be desirable to some, others might not want to directly place their trust onto a single CA.  In the above example, for instance, VeriSign (or attackers who managed to compromise VeriSign) would still be capable of forging certificates for thoughtcrime.org.
 
 For those that wish to isolate trust from CAs, or that want the flexibility to switch CAs, TACK also provides pinning to out-of-chain keys. These provide a layer of indirection away from CA certificates, while still allowing sites to provide end-entity certificates that are signed by CAs.  
 
-To do this, thoughtcrime.org would provide a TACK certificate which contains a v3 extension that specifies an out-of-chain public key. This is a key that the site controls, which they can use to sign any public key in their certificate path.  Since the out-of-chain public key and signature live in the TACK certificate itself, the site is free to continue having their end-entity certificates signed by CAs.  
+To do this, thoughtcrime.org would provide a TACK certificate which contains a v3 extension that specifies an out-of-chain public key. This is a key that the site controls which can be used to sign any public key in the site's certificate chain.  Since the out-of-chain public key and signature live in the TACK certificate, the site is free to continue having its end-entity certificates signed by CAs.  
 
-In the out-of-chain pinning case, the TACK certificate's pin would reference the site-controlled out-of-chain key, rather than the SubjectPublicKeyInfo of a certificate.
+In the out-of-chain pinning case, the TACK certificate's pin would reference the out-of-chain key, rather than the SubjectPublicKeyInfo of a certificate.
 
 Once clients see this TACK assertion, they will ensure that all future certificate chains for thoughtcrime.org are provided with a TACK certificate containing an out-of-chain signature over a SubjectPublicKeyInfo appearing somewhere in the certificate chain.
 
