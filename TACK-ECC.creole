@@ -125,9 +125,9 @@ struct {
 } TACK_Pin;
 }}}
 
-* The "spki_sha256" field is a SHA256 hash of some SubjectPublicKeyInfo field from an X.509 certificate.
-* The "ecdsa_p256_sha256" field is a SHA256 hash of the "out_of_chain_key" field in this certificate's TACK Signature.
-* The "verifier_sha256" field is a SHA256 hash of some 32-byte pin-break code.
+* "spki_sha256" is a SHA256 hash of some SubjectPublicKeyInfo field from an X.509 certificate in the current SSL Certificate chain.
+* "ecdsa_p256_sha256" is a SHA256 hash of the "out_of_chain_key" field in this certificate's TACK Signature.
+* "verifier_sha256" is a SHA256 hash of some 32-byte pin-break code.
 
 == Structure of TACK Signature Extension
 
@@ -149,10 +149,10 @@ struct {
 } TACK_Signature;
 }}}
 
-* "version" specifies the cryptographic algorithms used for metakeys and metakey signatures. Version 1 specifies SHA256 and ECDSA/NIST P-256.
-* For version 1, "metakey_value" is an EC public key on the NIST P-256 curve.
-* "expiration" is uint32 encoding UNIX time / 60
-* For version 1, "signature" is ECDSA-SHA256 over the 69 bytes of TACK_MetaKey_Signature prior to the "signature" element and the SHA256 hash of the site's end-entity certificate.
+* "out_of_chain_key" is an EC public key on the NIST P-256 curve.
+* "spki_sha256" is a SHA256 hash of some SubjectPublicKeyInfo field from an X.509 certificate in the current SSL Certificate chain.
+* "expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a browser if the expiration time has elapsed.  This allows sites to mitigate the risk of compromise of in-chain SSL key by using shorter-lived signatures.
+* "signature" is an ECDSA-P256-SHA256 signature over the 101 bytes of TACK_Signature from the "signature_type" up to the "signature" field.
 
 == Structure of TACK Pin Break Codes Extension
 
