@@ -62,7 +62,7 @@ Once clients see this TACK assertion, they will ensure that all future certifica
 
 A site might wish to change or otherwise eliminate its pin.  To facilitate this, TACK certificates may contain a "pin break commitment."  This is a v3 extension that contains sha256(pin-break-code), where the pin-break-code is simply a random value.  When a client accepts the TACK certificate's assertions, it remembers the pin break commitment.
 
-In the future, if the site wishes to change its TACK certificate assertions, the new certificate will contain a v3 extension specifying a list of previous pin-break-codes.  When a client sees this new TACK certificate, it will ensure that one of its specified pin-break-codes hashes to the pin-break-promise for the current TACK assertions it has pinned.
+In the future, if the site wishes to change its TACK certificate assertions, the new certificate will contain a v3 extension specifying a list of previous pin-break-codes.  When a client sees this new TACK certificate, it will ensure that one of its specified pin-break-codes hashes to the pin-break-commitment for the current TACK assertions it has pinned.
 
 == Structure of a TACK certificate
 
