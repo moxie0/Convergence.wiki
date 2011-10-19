@@ -12,8 +12,8 @@ Network perspective notaries can alert clients when certificates change, but TAC
 
 TACK allows an SSL site to advertise certificate requirements to connecting clients, which they must validate on subsequent connections.  These advertised certificate requirements allow a site to "pin" the certificates it is using, either by:
 
-# Specifying a public key which must exist in the site's certificate path.
-# Specifying a "meta" public key which must sign a public key in the site's certificate path.
+# Specifying an "in-chain" public key which must exist in the site's certificate path.
+# Specifying an "out-of-chain" public key which must sign some in-chain public key in the site's certificate path.
 
 == Delivery Mechanism
 
@@ -38,25 +38,25 @@ VeriSign Level 1
            ---> www.thoughtcrime.org
 }}}
 
-A certificate containing TACK information is merely included in the chain (although it is not strictly part of the chain, since it doesn't sign anything other than itself).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK assertions.  In the future, the TACK mechanisms have been designed so that they could be incorporated into a TLS extension, rather than a superfluous certificate.
+A certificate containing TACK information is merely included in the SSL/TLS Certificate message (although it is not strictly part of the chain, since it doesn't sign anything other than itself).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK assertions.  In the future, the TACK mechanisms have been designed so that they could be incorporated into a TLS extension, rather than a superfluous certificate.
 
-== Pinning a CA hierarchy 
+== Pinning an in-chain public key
 
 In the above example, thoughtcrime.org is signed by the CA VeriSign.  The site operators of thoughtcrime.org might wish to assert that clients should not accept certificates signed by **other** CAs.  In this case, thoughtcrime.org can present an TACK certificate which contains a v3 extension that specifies the "pin" of VeriSign's SubjectPublicKeyInfo.
 
 Once clients see this TACK assertion, they will ensure that all future end-entity certificates for thoughtcrime.org have the "pinned" SubjectPublicKeyInfo somewhere in the chain.
 
-== Pinning outside the CA hierarchy
+== Pinning an out-of-chain public key
 
-While pinning to a CA hierarchy might be desirable to some, others might not want to directly place their trust into a single CA.  In the above example, for instance, VeriSign (or attackers who managed to compromise VeriSign) would still be capable for forging certificates for thoughtcrime.org.
+While pinning to a CA key might be desirable to some, others might not want to directly place their trust into a single CA.  In the above example, for instance, VeriSign (or attackers who managed to compromise VeriSign) would still be capable for forging certificates for thoughtcrime.org.
 
-For those that wish to isolate trust from CAs, TACK also provides pinning to "meta" keys. These provide a layer of indirection away from CA certificates, while still allowing sites to provide end-entity certificates that are signed by CAs.  
+For those that wish to isolate trust from CAs, or that want the flexibility to switch CAs, TACK also provides pinning to out-of-chain keys. These provide a layer of indirection away from CA certificates, while still allowing sites to provide end-entity certificates that are signed by CAs.  
 
-To do this, thoughtcrime.org would provide a TACK certificate which contains a v3 extension that specifies a "meta key." This is a key that the site controls, which they can use to sign any end-entity certificates they would like to present.  Since the "meta signatures" live in the TACK certificate itself, the site is free to continue having their end-entity certificates signed by CAs.  
+To do this, thoughtcrime.org would provide a TACK certificate which contains a v3 extension that specifies an out-of-chain public key. This is a key that the site controls, which they can use to sign any public key in their certificate path.  Since the out-of-chain public key and signature live in the TACK certificate itself, the site is free to continue having their end-entity certificates signed by CAs.  
 
-In the "meta key" case, the TACK certificate would also contain a v3 extension that specifies a "pin," where the pin references the site-controlled "meta key," rather than the SubjectPublicKeyInfo of a CA certificate.
+In the out-of-chain pinning case, the TACK certificate's pin would reference the site-controlled out-of-chain key, rather than the SubjectPublicKeyInfo of a certificate.
 
-Once clients see this TACK assertion, they will ensure that all future end-entity certificates for thoughtcrime.org are provided with a TACK certificate containing a "meta key signature" from the same "meta key."
+Once clients see this TACK assertion, they will ensure that all future certificate chains for thoughtcrime.org are provided with a TACK certificate containing an out-of-chain signature from the out-of-chain key.
 
 == TACK Pin Revocation
 
