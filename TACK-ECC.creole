@@ -85,7 +85,7 @@ X509 Certificate
       Subject Public Key
    Extensions
       TACK Pin             (Optional)
-      TACK Signature       (Optional, requires a TACK Pin of pin_type=out_of_chain)
+      TACK Signature       (Optional, requires a TACK Pin of pin_type = "out_of_chain")
       TACK Pin Break Codes (Optional)
 }}}
 
