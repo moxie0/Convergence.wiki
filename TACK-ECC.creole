@@ -42,19 +42,19 @@ A certificate containing TACK information is merely included in the SSL/TLS Cert
 
 == Pinning an In-Chain Key
 
-In the above example, thoughtcrime.org is signed by the CA VeriSign.  The site operators of thoughtcrime.org might wish to assert that clients should not accept certificates signed by **other** CAs.  In this case, thoughtcrime.org can present an TACK certificate which contains a v3 extension that specifies the "pin" of VeriSign's SubjectPublicKeyInfo.
+In the above example, thoughtcrime.org is signed by the CA VeriSign.  The site operators of thoughtcrime.org might wish to assert that clients should not accept certificates signed by **other** CAs.  In this case, thoughtcrime.org can present an TACK certificate which contains a v3 extension that specifies a "pin" for one of the two VeriSign certificates' SubjectPublicKeyInfo.
 
 Once clients see this TACK assertion, they will ensure that all future end-entity certificates for thoughtcrime.org have the "pinned" SubjectPublicKeyInfo somewhere in the chain.
 
 == Pinning an Out-Of-Chain Key
 
-While pinning to a CA key might be desirable to some, others might not want to place their trust in a CA.  In the above example, for instance, VeriSign (or attackers who managed to compromise VeriSign) would still be capable of forging certificates for thoughtcrime.org.
+While pinning to a CA key might be desirable to some, others might not want to place their trust in a CA.  In the above example, for instance, VeriSign, attackers who managed to compromise VeriSign, and intermediate CAs signed by VeriSign would still be capable of forging certificates for thoughtcrime.org.
 
 For those that wish to isolate trust from CAs, or that want the flexibility to switch CAs, TACK provides pinning to //out-of-chain// keys. These provide a layer of indirection away from CA certificates, while still allowing sites to provide end-entity certificates that are signed by CAs.  
 
-To do this, thoughtcrime.org would provide a TACK certificate which contains a v3 extension that specifies an out-of-chain public key. This is a key that the site controls which can be used to sign any public key in the site's certificate chain.  Since the out-of-chain public key and signature live in the TACK certificate, the site is free to continue having its end-entity certificates signed by CAs.  
+To do this, thoughtcrime.org would provide a TACK certificate which contains a v3 extension that specifies an out-of-chain public key. This is a key that the site controls, and can be used to sign any SubjectPublicKeyInfo in the site's certificate chain, including the site's end-entity certificate itself.  Since the out-of-chain public key and signature live in the TACK certificate, the site is free to continue having its end-entity certificates signed by CAs.  
 
-In the out-of-chain pinning case, the TACK certificate's pin would reference the out-of-chain key, rather than the SubjectPublicKeyInfo of a certificate.
+In the out-of-chain pinning case, the TACK certificate's pin would reference the TACK certificate's out-of-chain key, rather than the SubjectPublicKeyInfo of an in-chain certificate such as VeriSign.
 
 Once clients see this TACK assertion, they will ensure that all future certificate chains for thoughtcrime.org are provided with a TACK certificate containing an out-of-chain signature over a SubjectPublicKeyInfo appearing somewhere in the certificate chain.
 
@@ -85,7 +85,7 @@ X509 Certificate
       Subject Public Key
    Extensions
       TACK Pin             (Optional)
-      TACK Signature       (Optional, requires a TACK Pin of pin_type = "out_of_chain")
+      TACK Signature       (Optional)
       TACK Pin Break Codes (Optional)
 }}}
 
