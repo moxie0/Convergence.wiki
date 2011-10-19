@@ -12,8 +12,8 @@ Network perspective notaries can alert clients when certificates change, but TAC
 
 TACK allows an SSL site to advertise certificate requirements to connecting clients, which they must validate on subsequent connections.  These advertised certificate requirements allow a site to "pin" the certificates it is using, either by:
 
-# Specifying the public key of a CA which must exist in future certificate chains the client is presented with.
-# Specifying a "meta" key which must contain a signature for future end-entity certificates the client is presented with.
+# Specifying a public key which must exist in the site's certificate path.
+# Specifying a "meta" public key which must sign a public key in the site's certificate path.
 
 == Delivery Mechanism
 
