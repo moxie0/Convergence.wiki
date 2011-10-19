@@ -158,11 +158,11 @@ struct {
 
 {{{
 struct {
-	opaque pin_break_code[32];
+	opaque pin_break_code[16];
 } TACK_Pin_Break_Code;
 
 struct {
-	TACK_Pin_Break_code pin_break_codes<32..4096>
+	TACK_Pin_Break_code pin_break_codes<16..4096>
 } TACK_Pin_Break_Codes;
 }}}
 
