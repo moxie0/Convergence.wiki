@@ -104,11 +104,11 @@ struct TACK_Pin_Out_Of_Chain {
 	opaque ecdsa_p256_sha256[32];
 };
 
-enum {in_chain(1), out_of_chain(2)} TACK_Pin_Type;
-
 struct TACK_Break_Type_SHA256 {
 	opaque break_verifier_sha256[32];
 };
+
+enum {in_chain(1), out_of_chain(2)} TACK_Pin_Type;
 
 enum {none(0), sha256(1)} TACK_Break_Type;
 
