@@ -56,7 +56,7 @@ To do this, thoughtcrime.org would provide a TACK certificate which contains a v
 
 In the out-of-chain pinning case, the TACK certificate's pin would reference the site-controlled out-of-chain key, rather than the SubjectPublicKeyInfo of a certificate.
 
-Once clients see this TACK assertion, they will ensure that all future certificate chains for thoughtcrime.org are provided with a TACK certificate containing an out-of-chain signature from the out-of-chain key.
+Once clients see this TACK assertion, they will ensure that all future certificate chains for thoughtcrime.org are provided with a TACK certificate containing an out-of-chain signature over a SubjectPublicKeyInfo appearing somewhere in the certificate chain.
 
 == TACK Pin Revocation
 
