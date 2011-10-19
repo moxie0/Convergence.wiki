@@ -91,7 +91,7 @@ X509 Certificate
 
 A TACK Pin without a TACK Signature is pinning an in-chain key.  When pinning an out-of-chain key, both the TACK Pin and TACK Signature are present.  If older pins have been broken then TACK Pin Break Codes is present.  TACK Pin Break Codes may appear by itself if the site wishes to break old pins but not create a new one.
 
-The following extension definitions use the SSL Presentation language defined in RFC 2246.
+The following extension definitions use the SSL presentation language defined in RFC 2246.
 
 == Structure of TACK Pin
 
@@ -131,7 +131,8 @@ struct {
 enum {ecdsa_p256_sha256(1)} TACK_Signature_Type;
 
 struct TACK_Signature_ECDSA_P256_SHA256 {
-	opaque key[64];
+	opaque out_of_chain_key[64];
+        opaque spki_sha256[32];
 	uint32 expiration;
 	opaque signature[64];	
 };
