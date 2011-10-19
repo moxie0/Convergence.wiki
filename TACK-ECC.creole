@@ -38,7 +38,7 @@ VeriSign Level 1
            ---> www.thoughtcrime.org
 }}}
 
-A certificate containing TACK information is merely included in the SSL/TLS Certificate message (it is not strictly part of the chain, since it doesn't sign anything other than itself).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK assertions.  In the future, the TACK mechanisms have been designed so that they could be incorporated into a TLS extension, rather than a superfluous certificate.
+A certificate containing TACK information is merely included in the SSL/TLS Certificate message (it is not strictly part of the chain, since it doesn't sign anything other than itself).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK extensions.  The TACK certificate extensions have been designed so that, in the future, they could be converted into TLS extensions.
 
 == Pinning an In-Chain Key
 
