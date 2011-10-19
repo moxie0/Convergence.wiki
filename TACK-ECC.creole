@@ -48,7 +48,7 @@ Once clients see this TACK assertion, they will ensure that all future end-entit
 
 == Pinning an out-of-chain public key
 
-While pinning to a CA key might be desirable to some, others might not want to directly place their trust into a single CA.  In the above example, for instance, VeriSign (or attackers who managed to compromise VeriSign) would still be capable for forging certificates for thoughtcrime.org.
+While pinning to a CA key might be desirable to some, others might not want to directly place their trust into a single CA.  In the above example, for instance, VeriSign (or attackers who managed to compromise VeriSign) would still be capable of forging certificates for thoughtcrime.org.
 
 For those that wish to isolate trust from CAs, or that want the flexibility to switch CAs, TACK also provides pinning to out-of-chain keys. These provide a layer of indirection away from CA certificates, while still allowing sites to provide end-entity certificates that are signed by CAs.  
 
