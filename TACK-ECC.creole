@@ -151,7 +151,7 @@ struct {
 
 * "out_of_chain_key" is an EC public key on the NIST P-256 curve.
 * "spki_sha256" is a SHA256 hash of some SubjectPublicKeyInfo field from an X.509 certificate in the current SSL Certificate chain.
-* "expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a browser if the expiration time has elapsed.  This allows sites to mitigate the risk of compromise of in-chain SSL key by using shorter-lived signatures.
+* "expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a browser if the expiration time has elapsed.  This allows sites to mitigate the risk of compromise of in-chain SSL keys by using shorter-lived signatures.
 * "signature" is an ECDSA-P256-SHA256 signature over the 101 bytes of TACK_Signature from the "signature_type" up to the "signature" field.
 
 == Structure of TACK Pin Break Codes Extension
