@@ -93,7 +93,7 @@ A TACK Pin without a TACK Signature is pinning an in-chain key.  When pinning an
 
 The following extension definitions use the SSL presentation language defined in RFC 2246.
 
-== Structure of TACK Pin
+== Structure of TACK Pin Extension
 
 {{{
 struct TACK_Pin_In_Chain {
@@ -110,7 +110,7 @@ struct TACK_Break_Type_SHA256 {
 
 enum {in_chain(1), out_of_chain(2)} TACK_Pin_Type;
 
-enum {none(0), sha256(1)} TACK_Break_Type;
+enum {none(0), verifier_sha256(1)} TACK_Break_Type;
 
 struct {
 	TACK_Pin_Type pin_type;
@@ -125,7 +125,11 @@ struct {
 } TACK_Pin;
 }}}
 
-== Structure of TACK Signature
+* The "spki_sha256" field is a SHA256 hash of some SubjectPublicKeyInfo field from an X.509 certificate.
+* The "ecdsa_p256_sha256" field is a SHA256 hash of the "out_of_chain_key" field in this certificate's TACK Signature.
+* The "verifier_sha256" field is a SHA256 hash of some 32-byte pin-break code.
+
+== Structure of TACK Signature Extension
 
 {{{
 enum {ecdsa_p256_sha256(1)} TACK_Signature_Type;
@@ -150,7 +154,7 @@ struct {
 * "expiration" is uint32 encoding UNIX time / 60
 * For version 1, "signature" is ECDSA-SHA256 over the 69 bytes of TACK_MetaKey_Signature prior to the "signature" element and the SHA256 hash of the site's end-entity certificate.
 
-== Structure of TACK Pin Break Codes
+== Structure of TACK Pin Break Codes Extension
 
 {{{
 struct {
