@@ -44,7 +44,7 @@ We've set up test servers with superfluous certificates and - in light testing -
 
 == Pinning an In-Chain Key
 
-In the above example, thoughtcrime.org is signed by the CA VeriSign.  The site operators of thoughtcrime.org might wish to assert that clients should not accept certificates signed by **other** CAs.  In this case, thoughtcrime.org can present an TACK certificate which contains a v3 extension that specifies a "pin" for one of the two VeriSign certificates' SubjectPublicKeyInfo.
+In the above example, thoughtcrime.org is signed by the CA VeriSign.  The site operators of thoughtcrime.org might wish to assert that clients should not accept certificates signed by **other** CAs.  In this case, thoughtcrime.org can present a TACK certificate which contains a v3 extension that specifies a "pin" for one of the two VeriSign certificates' SubjectPublicKeyInfo.
 
 Once clients see this TACK assertion, they will ensure that all future end-entity certificates for thoughtcrime.org have the "pinned" SubjectPublicKeyInfo somewhere in the chain.
 
@@ -91,7 +91,9 @@ X509 Certificate
       TACK Pin Break Codes (Optional)
 }}}
 
-A TACK Pin without a TACK Signature is pinning an in-chain key.  When pinning an out-of-chain key, both the TACK Pin and TACK Signature are present.  If older pins have been broken then TACK Pin Break Codes is present.  TACK Pin Break Codes may appear by itself if the site wishes to break old pins but not create a new one.
+A TACK Pin without a TACK Signature is pinning an in-chain key.  When pinning an out-of-chain key, both the TACK Pin and TACK Signature are present.  A TACK Signature may be present without a TACK Pin if the pin has been asserted previously or through some other mechanism.
+
+If older pins have been broken then TACK Pin Break Codes is present.  TACK Pin Break Codes may appear by itself if the site wishes to break old pins but not create a new one.
 
 The following extension definitions use the SSL presentation language defined in RFC 2246.
 
