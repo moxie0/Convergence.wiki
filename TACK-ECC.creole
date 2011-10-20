@@ -40,6 +40,8 @@ VeriSign Level 1
 
 A certificate containing TACK information is merely included in the SSL/TLS Certificate message (it is not strictly part of the chain, since it doesn't sign anything other than itself).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK extensions.  The TACK certificate extensions have been designed so that, in the future, they could be converted into TLS extensions.
 
+We've set up test servers with superfluous certificates and - in light testing - did not see any browser compatibility problems.  See https://test1.trevp.net and https://test2.trevp.net.
+
 == Pinning an In-Chain Key
 
 In the above example, thoughtcrime.org is signed by the CA VeriSign.  The site operators of thoughtcrime.org might wish to assert that clients should not accept certificates signed by **other** CAs.  In this case, thoughtcrime.org can present an TACK certificate which contains a v3 extension that specifies a "pin" for one of the two VeriSign certificates' SubjectPublicKeyInfo.
