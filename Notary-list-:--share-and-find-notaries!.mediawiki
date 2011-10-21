@@ -335,6 +335,7 @@ http://still-have.no-ip.info/still-have.notary</a></td>
 <td>open (8080)</td>
 <td>open (8443)</td>
 <td>open</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
