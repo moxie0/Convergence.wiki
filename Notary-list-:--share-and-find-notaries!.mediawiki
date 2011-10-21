@@ -327,6 +327,14 @@ http://www.subnet.co.za/subnet.notary</a></td>
 <td>open (443)</td>
 <td>open</td>
 </tr>
+<tr>
+<td>still-have.no-ip.info</td>
+<td><a href="http://still-have.no-ip.info/still-have.notary" title="located in Germany">
+http://still-have.no-ip.info/still-have.notary</a></td>
+<td>RtEoMrO-VaEdCmAiPnI@TkArLuLgEaTrT.EdReS</td>
+<td>open (8080)</td>
+<td>open (8443)</td>
+<td>open</td>
 </table>
 
 <h2>Broken Notaries</h2>
