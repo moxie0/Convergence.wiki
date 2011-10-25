@@ -336,6 +336,15 @@ http://still-have.no-ip.info/still-have.notary</a></td>
 <td>open (8443)</td>
 <td>open</td>
 </tr>
+<tr>
+<td>notary.nightexcessive.us</td>
+<td><a href="http://www.nightexcessive.us/nightexcessive.notary" title="Located in Dallas, Texas, USA">
+http://www.nightexcessive.us/nightexcessive.notary</a></td>
+<td>nightexcessive[shift+2]gmail[dot]com</td>
+<td>open (81)</td>
+<td>open (444)</td>
+<td>open</td>
+</tr>
 </table>
 
 <h2>Broken Notaries</h2>
