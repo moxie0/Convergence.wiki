@@ -107,16 +107,16 @@ struct TACK_Pin_In_Chain {
 
 struct TACK_Pin_Out_Of_Chain {
 	uint32 pin_expiration;
-	opaque ecdsa_p256_sha256[32];
+	opaque out_of_chain_key_sha256[32];
 };
 
-struct TACK_Break_Type_SHA256 {
-	opaque break_commitment_sha256[32];
+struct TACK_Break_SHA256 {
+	opaque commitment_sha256[32];
 };
 
 enum {in_chain(1), out_of_chain(2)} TACK_Pin_Type;
 
-enum {none(0), commitment_sha256(1)} TACK_Break_Type;
+enum {none(0), sha256(1)} TACK_Break_Type;
 
 struct {
 	TACK_Pin_Type pin_type;
@@ -126,15 +126,15 @@ struct {
 	};
 	TACK_Break_Type break_type;
 	select (break_type) {
-		case sha256:  TACK_Break_Type_SHA256;
+		case sha256:  TACK_Break_SHA256;
 	};
 } TACK_Pin;
 }}}
 
 * "pin_expiration" is a uint32 encoding UNIX time / 60.  The pin will be rejected by a browser if the expiration time has elapsed.  This should be used for short-lived experimental deployment of pins.  Once a pin is deemed "production-worthy", the value should be set to 0xFFFFFFFF.
 * "spki_sha256" is a SHA256 hash of some SubjectPublicKeyInfo field from an X.509 certificate in the current SSL Certificate chain.
-* "ecdsa_p256_sha256" is a SHA256 hash of the "out_of_chain_key" field in this certificate's TACK Signature.
-* "commitment_sha256" is a SHA256 hash of some 32-byte pin-break code.
+* "out_of_chain_key_sha256" is a SHA256 hash of the "out_of_chain_key" field in this certificate's TACK Signature.
+* "commitment_sha256" is a SHA256 hash of some 16-byte pin-break code.
 
 == Structure of TACK Signature Extension
 
