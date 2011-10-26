@@ -56,11 +56,9 @@ While pinning to a CA key might be desirable to some, others might not want to p
 
 For those that wish to isolate trust from CAs, or that want the flexibility to switch CAs, TACK provides pinning to //out-of-chain// keys. These provide a layer of indirection away from CA certificates, while still allowing sites to provide end-entity certificates that are signed by CAs.  
 
-To do this, thoughtcrime.org would provide a TACK certificate which contains a v3 extension that specifies an out-of-chain public key. This is a key that the site controls, and can be used to sign any SubjectPublicKeyInfo in the site's certificate chain, including the site's end-entity certificate itself.  Since the out-of-chain public key and signature live in the TACK certificate, the site is free to continue having its end-entity certificates signed by CAs.  
+To do this, thoughtcrime.org would provide a TACK certificate which contains a v3 extension that pins an out-of-chain public key, instead of a Verisign key.  This out-of-chain key is a key that the site controls, and which can be used to sign any SubjectPublicKeyInfo in the site's certificate chain, including the key from the site's end-entity certificate.  Since the out-of-chain public key and signature live in the TACK certificate, the site is free to continue having its end-entity certificates signed by CAs.  
 
-In the out-of-chain pinning case, the TACK certificate's pin would reference the TACK certificate's out-of-chain key, rather than the SubjectPublicKeyInfo of an in-chain certificate such as VeriSign.
-
-Once clients see this TACK assertion, they will ensure that all future certificate chains for thoughtcrime.org are provided with a TACK certificate containing an out-of-chain signature over a SubjectPublicKeyInfo appearing somewhere in the certificate chain.
+A client relying on this TACK Pin will ensure that all future certificate chains for thoughtcrime.org are provided with a TACK certificate containing an out-of-chain signature over a SubjectPublicKeyInfo appearing somewhere in the certificate chain.
 
 == TACK Pin Breaking
 
