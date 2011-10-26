@@ -170,6 +170,24 @@ struct {
 } TACK_Pin_Break_Codes;
 }}}
 
+== Details of TACK fields
+
+* The public key field "out_of_chain_key" is a pair of nonnegative integers (x,y).  Each integer
+is less than 2^256.  Each integer is encoded as a 32-byte octet string
+using the Integer-to-Octet-String algorithm from [[SEC1|http://www.secg.org/download/aid-780/sec1-v2.pdf]], and these
+strings are concatenated with the x value first to produce a 64-byte
+octet string.  (NOTE: This is equivalent to an uncompressed subjectPublicKey from
+[[SEC1|http://www.secg.org/download/aid-780/sec1-v2.pdf]], except that the initial 0x04 byte from subjectPublicKey is
+omitted).
+
+* The signature field "signature" is a pair of nonnegative integers (r,s).  Each integer
+is less than 2^256.  Each integer is encoded as a 32-byte octet string
+using the Integer-to-Octet-String algorithm from [[SEC1|http://www.secg.org/download/aid-780/sec1-v2.pdf]], and these
+strings are concatenated with the r value first to produce a 64-byte
+octet string.  (NOTE: This differs from ECDSA-Sig-Value in [[SEC1|http://www.secg.org/download/aid-780/sec1-v2.pdf]] which conveys the integers inside an ASN.1 sequence.  Since ECDSA-Sig-Value is
+variable-length, and unnecessarily complex for this application, it
+was avoided).
+
 == Editors
 
 * Moxie Marlinspike and Trevor Perrin.
