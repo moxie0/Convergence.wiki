@@ -101,10 +101,12 @@ The following extension definitions use the SSL presentation language defined in
 
 {{{
 struct TACK_Pin_In_Chain {
+	uint32 pin_expiration;
 	opaque spki_sha256[32];
 };
 
 struct TACK_Pin_Out_Of_Chain {
+	uint32 pin_expiration;
 	opaque ecdsa_p256_sha256[32];
 };
 
@@ -129,6 +131,7 @@ struct {
 } TACK_Pin;
 }}}
 
+* "pin_expiration" is a uint32 encoding UNIX time / 60.  The pin will be rejected by a browser if the expiration time has elapsed.  This should be used for short-lived experimental deployment of pins.  Once a pin is deemed "production-worthy", the value should be set to 0xFFFFFFFF.
 * "spki_sha256" is a SHA256 hash of some SubjectPublicKeyInfo field from an X.509 certificate in the current SSL Certificate chain.
 * "ecdsa_p256_sha256" is a SHA256 hash of the "out_of_chain_key" field in this certificate's TACK Signature.
 * "commitment_sha256" is a SHA256 hash of some 32-byte pin-break code.
@@ -141,7 +144,7 @@ enum {ecdsa_p256_sha256(1)} TACK_Signature_Type;
 struct TACK_Signature_ECDSA_P256_SHA256 {
 	opaque out_of_chain_key[64];
         opaque spki_sha256[32];
-	uint32 expiration;
+	uint32 sig_expiration;
 	opaque signature[64];	
 };
 
@@ -155,7 +158,7 @@ struct {
 
 * "out_of_chain_key" is an EC public key on the NIST P-256 curve.
 * "spki_sha256" is a SHA256 hash of some SubjectPublicKeyInfo field from an X.509 certificate in the current SSL Certificate chain.
-* "expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a browser if the expiration time has elapsed.  This allows sites to mitigate the risk of compromise of in-chain SSL keys by using shorter-lived signatures.
+* "sig_expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a browser if the expiration time has elapsed.  This allows sites to mitigate the risk of compromise of in-chain SSL keys by using shorter-lived signatures.
 * "signature" is an ECDSA-P256-SHA256 signature over the 101 bytes of TACK_Signature from the "signature_type" up to the "signature" field.
 
 == Structure of TACK Pin Break Codes Extension
@@ -172,7 +175,7 @@ struct {
 
 == Details of TACK fields
 
-* The public key field "out_of_chain_key" is a pair of nonnegative integers (x,y).  Each integer
+* The public key field "out_of_chain_key" is a pair of nonnegative integers (x,y) representing a point on the elliptic curve P-256 defined in [[FIPS 186-3|http://csrc.nist.gov/publications/fips/fips186-3/fips_186-3.pdf]].  Each integer
 is less than 2^256.  Each integer is encoded as a 32-byte octet string
 using the Integer-to-Octet-String algorithm from [[SEC1|http://www.secg.org/download/aid-780/sec1-v2.pdf]], and these
 strings are concatenated with the x value first to produce a 64-byte
@@ -180,13 +183,15 @@ octet string.  (NOTE: This is equivalent to an uncompressed subjectPublicKey fro
 [[SEC1|http://www.secg.org/download/aid-780/sec1-v2.pdf]], except that the initial 0x04 byte from subjectPublicKey is
 omitted).
 
-* The signature field "signature" is a pair of nonnegative integers (r,s).  Each integer
+* The signature field "signature" is a pair of nonnegative integers (r,s) representing an ECDSA signature as defined in [[FIPS 186-3|http://csrc.nist.gov/publications/fips/fips186-3/fips_186-3.pdf]].  Each integer
 is less than 2^256.  Each integer is encoded as a 32-byte octet string
 using the Integer-to-Octet-String algorithm from [[SEC1|http://www.secg.org/download/aid-780/sec1-v2.pdf]], and these
 strings are concatenated with the r value first to produce a 64-byte
 octet string.  (NOTE: This differs from ECDSA-Sig-Value in [[SEC1|http://www.secg.org/download/aid-780/sec1-v2.pdf]] which conveys the integers inside an ASN.1 sequence.  Since ECDSA-Sig-Value is
 variable-length, and unnecessarily complex for this application, it
 was avoided).
+
+* The "pin_expiration" and "sig_expiration" fields specify a check that is applied to the current UTC time to determine whether the TACK Pin (or TACK Signature) should be accepted or rejected.  If the current UTC time, when converted to an integer via the algorithm in [[POSIX.1|http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap04.html#tag_04_14]], is less than the value pin_expiration*60 (or sig_expiration*60), the check passes and the structure is accepted.  Otherwise, the structure is rejected.
 
 == Editors
 
