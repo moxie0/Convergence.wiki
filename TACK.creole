@@ -38,7 +38,9 @@ VeriSign Level 1
            ---> www.thoughtcrime.org
 }}}
 
-A certificate containing TACK information is merely included in the SSL/TLS Certificate message (it is not strictly part of the chain, since it doesn't sign anything other than itself).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK extensions.  The TACK certificate extensions have been designed so that, in the future, they could be converted into TLS extensions.
+A certificate containing TACK information is merely included in the SSL/TLS Certificate message (it is not strictly part of the chain, since it doesn't sign anything other than itself).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK extensions.  
+
+The TACK certificate extensions have been designed so that in the future, they could be transmitted over TLS Extensions as well as TACK certificates.  For the time being TACK certificates offer the simplest route to deployment since they do not require server operators to patch their TLS libraries.
 
 We've set up test servers with superfluous certificates and - in light testing - did not see any browser compatibility problems.  See https://test1.trevp.net and https://test2.trevp.net.
 
