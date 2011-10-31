@@ -28,11 +28,8 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <table border=1>
 <tr>
 <td>Hostname</td>
-<td>.notary File URL</td>
-<td>Operator's email</td>
-<td>HTTP Port</td>
-<td>SSL Port</td>
-<td>Port 4242</td>
+<td>.notary Bundle Location</td>
+<td>Operator's Email</td>
 </tr>
 </table>
 
