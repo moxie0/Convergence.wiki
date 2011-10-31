@@ -348,7 +348,7 @@ http://www.nightexcessive.us/nightexcessive.notary</a></td>
 <tr>
 <td>notary.hsbp.org</td>
 <td><a href="http://hsbp.org/hsbp.notary" title="Sweden">
-http://notary.hsbp.org/notary.bundle</a></td>
+http://hsbp.org/hsbp.notary</a></td>
 <td>hack[shift+2]hsbp[dot]org</td>
 <td>open (8081)</td>
 <td>open (8443)</td>
