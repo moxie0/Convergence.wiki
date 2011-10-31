@@ -11,7 +11,7 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 </tr>
 <tr>
 <td>Thoughtcrime Labs</td>
-<td><a href="https://ssl.thoughtcrime.org/convergence/thoughtcrime.notary">Trust Throughtcrime Labs</a></td>
+<td><a href="https://ssl.thoughtcrime.org/convergence/thoughtcrime.notary">Trust Thoughtcrime Labs</a></td>
 <td>2</td>
 <td>moxie[shift+2]thoughtcrime.org - 6D378882</td>
 </tr>
