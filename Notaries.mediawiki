@@ -31,6 +31,12 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>.notary Bundle Location</td>
 <td>Operator's Email</td>
 </tr>
+<tr>
+<td>krugar.de</td>
+<td><a href="https://notary.krugar.info/info.krugar.notary">Trust krugar.de</a></td>
+<td>1</td>
+<td>RtEoMrO-VaEdCmAiPnI@TkArLuLgEaTrT.EdReS</td>
+</tr>
 </table>
 
 <h1>Old style notaries</h1>
@@ -327,15 +333,6 @@ http://www.subnet.co.za/subnet.notary</a></td>
 <td>notary[shift+2]subnet.co.za</td>
 <td>open (80)</td>
 <td>open (443)</td>
-<td>open</td>
-</tr>
-<tr>
-<td>still-have.no-ip.info (in .de)</td>
-<td><a href="http://still-have.no-ip.info/still-have.notary" title="located in Germany">
-http://still-have.no-ip.info/still-have.notary</a></td>
-<td>RtEoMrO-VaEdCmAiPnI@TkArLuLgEaTrT.EdReS</td>
-<td>open (8080)</td>
-<td>open (8443)</td>
 <td>open</td>
 </tr>
 <tr>
