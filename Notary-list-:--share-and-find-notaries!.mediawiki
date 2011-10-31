@@ -1,5 +1,26 @@
-<h2>Please ensure that your notary is setup correctly, and will be stable before posting here.</h2>
-<h3>Users: Only add notaries to your browser if you recognize and trust the operator of the notary.</h3>
+Select organizations or individuals that you trust to authenticate your SSL traffic below.
+
+<h1>High Availability Notaries</h1>
+
+<table border=1>
+<tr>
+<td>Hostname</td>
+<td>.notary Bundle Location</td>
+<td>Operator's Email</td>
+</tr>
+<tr>
+<td>Thoughtcrime Labs</td>
+<td><a href="https://ssl.thoughtcrime.org/convergence/thoughtcrime.notary">Trust Throughtcrime Labs</a></td>
+<td>moxie[shift+2]thoughtcrime.org - 6D378882</td>
+</tr>
+<tr>
+<td>Qualys, Inc.</td>
+<td><a href="https://www.ssllabs.com/convergence/qualys-ha-convergence-bundle.notary">Trust Qualys</a></td>
+<td>convergence-notary[shift+2]qualys.com</td>
+</tr>
+</table>
+
+<h1>Low availability notaries</h1>
 
 <table border=1>
 <tr>
@@ -10,37 +31,18 @@
 <td>SSL Port</td>
 <td>Port 4242</td>
 </tr>
+</table>
+
+<h1>Old style notaries</h1>
+
+<table border=1>
 <tr>
-<td>notary.thoughtcrime.org</td>
-<td></td>
-<td>moxie[shift+2]thoughtcrime.org - 6D378882</td>
-<td>open</td>
-<td>open</td>
-<td>open</td>
-</tr>
-<tr>
-<td>notary2.thoughtcrime.org</td>
-<td></td>
-<td>moxie[shift+2]thoughtcrime.org - 6D378882</td>
-<td>open</td>
-<td>open</td>
-<td>open</td>
-</tr>
-<tr>
-<td>notary-eu.convergence.qualys.com</td>
-<td><a href="https://www.ssllabs.com/convergence/notary-eu.convergence.qualys.com.notary">https://www.ssllabs.com/convergence/notary-eu.convergence.qualys.com.notary</a></td>
-<td>convergence-notary[shift+2]qualys.com</td>
-<td>open</td>
-<td>open</td>
-<td>open</td>
-</tr>
-<tr>
-<td>notary-us.convergence.qualys.com</td>
-<td><a href="https://www.ssllabs.com/convergence/notary-us.convergence.qualys.com.notary">https://www.ssllabs.com/convergence/notary-us.convergence.qualys.com.notary</a></td>
-<td>convergence-notary[shift+2]qualys.com</td>
-<td>open</td>
-<td>open</td>
-<td>open</td>
+<td>Hostname</td>
+<td>.notary File URL</td>
+<td>Operator's email</td>
+<td>HTTP Port</td>
+<td>SSL Port</td>
+<td>Port 4242</td>
 </tr>
 <tr>
 <td>https.to</td>
@@ -353,17 +355,5 @@ http://hsbp.org/hsbp.notary</a></td>
 <td>open (8081)</td>
 <td>open (8443)</td>
 <td>open</td>
-</tr>
-</table>
-
-<h2>Broken Notaries</h2>
-<table border=1>
-<tr>
-<td>Hostname</td>
-<td>.notary File URL</td>
-<td>Operator's email</td>
-<td>HTTP Port</td>
-<td>SSL Port</td>
-<td>Port 4242</td>
 </tr>
 </table>
