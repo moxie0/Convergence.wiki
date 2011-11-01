@@ -31,6 +31,11 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>.notary Bundle Location</td>
 <td>Operator's Email</td>
 </tr>
+<tr>
+<td>Watchcom Security Group AS</td>
+<td><a href="https://www.watchcom.no/wsg.notary">Trust Watchcom</a></td>
+<td>ar[shift+2]watchcom.no</td>
+</tr>
 </table>
 
 <h1>Old style notaries</h1>
