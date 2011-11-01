@@ -38,7 +38,7 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 </tr>
 <tr>
 <td>Antagonism</td>
-<td><a href="https://www.antagonism.org/antagonism.notary">
+<td><a href="https://www.antagonism.org/antagonism.notary">Trust Antagonism</a></td>
 <td>marlowe[shift+2]antagonism.org</td>
 </tr>
 </table>
