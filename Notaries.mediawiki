@@ -246,7 +246,7 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 </tr>
 <tr>
 <td>notary.wsg.no</td>
-<td><a href="http://www.watchcom.no/wsg.notary">Watchcom Notary</a></td>
+<td><a href="https://www.watchcom.no/wsg.notary">Watchcom Notary</a></td>
 <td>ar[shift+2]watchcom.no</td>
 <td>open (80)</td>
 <td>open (443)</td>
