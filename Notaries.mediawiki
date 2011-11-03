@@ -41,6 +41,11 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td><a href="https://www.antagonism.org/antagonism.notary">Trust Antagonism</a></td>
 <td>marlowe[shift+2]antagonism.org</td>
 </tr>
+<tr>
+<td>Carleton Computer Security Lab</td>
+<td><a href="http://www.ccsl.carleton.ca/software/convergence/ccsl.notary">Trust the CCSL</a></td>
+<td>dmccarney[shift+2]ccsl.carleton.ca</td>
+</tr>
 </table>
 
 <h1>Old style notaries</h1>
@@ -92,14 +97,6 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>sir[shift+2]sirvaliance.com</td>
 <td>open</td>
 <td>open</td>
-<td>open</td>
-</tr>
-<tr>
-<td>shakespeare.ccsl.carleton.ca</td>
-<td><a href="http://www.ccsl.carleton.ca/software/convergence/ccsl.notary">http://www.ccsl.carleton.ca/software/convergence/ccsl.notary</a></td>
-<td>dmccarney[shift+2]ccsl.carleton.ca</td>
-<td>open (1337)</td>
-<td>open (7331)</td>
 <td>open</td>
 </tr>
 <tr>
