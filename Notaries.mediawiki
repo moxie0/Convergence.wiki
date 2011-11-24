@@ -83,6 +83,11 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td><a href="http://void.gr/voidgr.notary">Trust void.gr</a></td>
 <td>notary[shift+2]void.gr</td>
 </tr>
+<tr>
+<td>Technical University of Denmark, Department of Environmental Engineering</td>
+<td><a href="http://convergence.env.dtu.dk/convergence.env.dtu.dk.notary">DTU Environment</a></td>
+<td>hmco[shift+2]env.dtu.dk</td>
+</tr>
 </table>
 
 <h1>Old style notaries</h1>
