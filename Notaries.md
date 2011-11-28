@@ -190,14 +190,6 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>open</td>
 </tr>
 <tr>
-<td>convergence-01.net.recte-it.nl</td>
-<td><a href="http://convergence-01.net.recte-it.nl:81/convergence-01.notary">http://convergence-01.net.recte-it.nl:81/convergence-01.notary</a></td>
-<td>notary[shift+2]recte-it.nl</td>
-<td>open</td>
-<td>open</td>
-<td>open</td>
-</tr>
-<tr>
 <td>notary.mrblue.name</td>
 <td><a href="http://notary.mrblue.name/mrblue.notary">http://notary.mrblue.name/mrblue.notary</a></td>
 <td>mrblue[shift+2]riseup.net - D78A0B28</td>
