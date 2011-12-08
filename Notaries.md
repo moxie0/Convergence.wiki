@@ -88,6 +88,11 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td><a href="http://convergence.env.dtu.dk/convergence.env.dtu.dk.notary">DTU Environment</a></td>
 <td>hmco[shift+2]env.dtu.dk</td>
 </tr>
+<tr>
+<td>Steve Crook</td>
+<td><a href="https://borks.org/borks.notary">borks.org</a></td>
+<td>steve[at]borks.org</td>
+</tr>
 </table>
 
 <h1>Old style notaries</h1>
