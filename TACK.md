@@ -81,7 +81,7 @@ X509 Certificate
 
 The TACK structure contains the TACK pin and signature.
 
-If older pins have been broken then TACK Break Signatures is present.  TACK Pin Break Signatures may appear by itself if the site wishes to break old pins but not create a new one.
+If older pins have been broken then TACK Break Signatures is present.  TACK Break Signatures may appear by itself if the site wishes to break old pins but not create a new one.
 
 The following extension definitions use the SSL presentation language defined in RFC 2246.
 
@@ -113,7 +113,7 @@ struct {
 }}}
 
 * "pin_expiration" is a uint32 encoding UNIX time / 60.  The pin will be discarded by a client if the expiration time has elapsed.  Upon successfully validating a TACK and performing the TLS handshake, the client should record the most-recently-seen value of "pin_expiration".
-* "pin_label" allows a single public key to be used with different TACK pins, since different pins can be assigned unique labels.  It is also used to match a TACK pin against a break signature.
+* "pin_label" allows a single public key to be used with different TACK pins.  It is also used to match a TACK pin against a break signature.
 * "pin_key" is an elliptic curve public key on the NIST P-256 curve.
 * "sig_expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a client if the expiration time has elapsed.  Sites could mitigate the risk of SSL key compromise by using shorter-lived signatures.
 * "sig_generation" is a uint32 encoding UNIX time / 60.  A client should store the largest value of sig_generation it has seen for a given pin.  The signature will be rejected if its sig_generation is earlier than the stored value, and the current time is later than sig_generation.  This allows a site to revoke earlier generations of signatures, effective as of "sig_generation" time.  
