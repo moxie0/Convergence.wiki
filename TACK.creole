@@ -153,8 +153,13 @@ octet string.  (NOTE: This differs from ECDSA-Sig-Value in [[SEC1|http://www.sec
 variable-length, and unnecessarily complex for this application, it
 was avoided).
 
-* The "pin_expiration", "sig_expiration", and "sig_generation" fields specify a check that is applied to the current UTC time to determine whether the TACK Pin (or TACK Signature) should be accepted or rejected.  If the current UTC time, when converted to an integer via the algorithm in [[POSIX.1|http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap04.html#tag_04_14]], is less than the value pin_expiration*60 (or sig_expiration*60), the check passes and the structure is accepted.  Otherwise, the structure is rejected.
+* The "pin_expiration", "sig_expiration", and "sig_generation" fields specify a check that is applied to the current UTC time to determine whether the TACK Pin (or TACK Signature) should be accepted or rejected.  If the current UTC time, when converted to an integer via the algorithm in [[POSIX.1|http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap04.html#tag_04_14]], is less than the value pin_expiration*60 (or sig_expiration*60, or sig_generation*60), the check passes and the structure is accepted.  Otherwise, the structure is rejected.
 
 == Editors
 
 * Moxie Marlinspike and Trevor Perrin.
+
+== Acknowledgements
+
+Valuable feedback has been  provided by:  Adam Langley, Chris Palmer, Nate Lawson, and Joseph
+Bonneau.
