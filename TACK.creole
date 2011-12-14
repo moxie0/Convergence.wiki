@@ -4,13 +4,13 @@
 
 Convergence notaries employing network perspective (the default notary strategy) are very effective at //introducing// clients to servers.  The Convergence client then caches the server's certificate for future use.
 
-If the cached certificate changes in the future, the client will have to contact the notaries again.  This is effective in mitigating //local// attacks which only control some paths to the server (the vastly common case), but it would also be nice to protect against //global// attacks by those who control the DNS or routing for a site.
+If the cached certificate changes in the future, the client will contact the notaries again.  This is effective in mitigating //local// attacks which only control some paths to the server (the vastly common case), but it would also be nice to protect against //global// attacks by those who control the DNS or routing for a site.
 
 Network perspective notaries can alert clients when certificates change, but TACK provides an explicit mechanism for sites to assert what changes are allowable. When combined with a secure introduction mechanism like Convergence notaries, it provides a system which protects against both local and global attackers.
 
 == Overview
 
-TACK allows an SSL site to advertise certificate requirements to clients which they must validate on subsequent connections.  In particular, TACK allows a site to specify a site-controlled public key which must sign some public key or certificate in the site's certificate chain.
+TACK allows an SSL site to advertise certificate requirements to clients which they must validate on subsequent connections.  In particular, TACK allows a site to specify a TACK public key which the site uses to sign some public key or certificate in the site's certificate chain.
 
 This TACK key and signature are distinct from the SSL keys and signatures comprising the site's certificate chain, and they are ignored by non-TACK-aware clients.
 
@@ -39,7 +39,7 @@ VeriSign Level 1
 
 A certificate containing TACK information is merely included in the SSL/TLS Certificate message (it is not strictly part of the chain, since it doesn't sign anything other than itself).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK extensions.  
 
-The TACK certificate extensions have been designed so that in the future they could be transmitted over TLS Extensions as well as TACK certificates.  For the time being TACK certificates offer the simplest route to deployment since they do not require server operators to patch their TLS libraries.
+The TACK certificate extensions have been designed so that in the future they could be transmitted over TLS Extensions.  For the time being TACK certificates offer the simplest route to deployment since they do not require server operators to patch their TLS libraries.
 
 We've set up test servers with superfluous certificates and - in light testing - did not see any browser compatibility problems.  See https://test1.trevp.net and https://test2.trevp.net.
 
@@ -53,7 +53,7 @@ Upon processing the TACK structure, the client stores a local "pin" to the TACK 
 
 A site might wish to stop maintaining its TACK signatures, or may lose trust in and wish to revoke its TACK public key.  To do this, TACK certificates may contain a list of "pin break signatures".  These are signed statements by a TACK public key disavowing a TACK pin.
 
-In the future, if a browser contacts the site and detects a mismatch between a stored pin and the certificate chain, the browser will check the TACK certificate extension specifying a list of break signatures.  If one of the specified break signatures verifies against the stored pin, the browser will delete the pin and behave as if it was contacting the site for the first time (e.g. by checking with Convergence notaries).
+In the future, if a browser contacts the site and detects a mismatch between a stored pin and the certificate chain, the browser will check the TACK certificate extension specifying a list of break signatures.  If one of the break signatures verifies against the stored pin, the browser will delete the pin and behave as if it was contacting the site for the first time (e.g. by checking with Convergence notaries).
 
 If there is a pin mismatch and no break signature for the pin, the browser will reject the connection.
 
