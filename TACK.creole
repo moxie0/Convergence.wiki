@@ -112,25 +112,28 @@ struct {
 } TACK;
 }}}
 
-* "pin_expiration" is a uint32 encoding UNIX time / 60.  The pin will be rejected by a browser if the expiration time has elapsed.
-* "spki_sha256" is a SHA256 hash of some SubjectPublicKeyInfo field from an X.509 certificate in the current SSL Certificate chain.
-* "out_of_chain_key_sha256" is a SHA256 hash of the "out_of_chain_key" field in this certificate's TACK Signature.
-* "out_of_chain_key" is an EC public key on the NIST P-256 curve.
-* "spki_sha256" is a SHA256 hash of some SubjectPublicKeyInfo field from an X.509 certificate in the current SSL Certificate chain.
-* "sig_expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a browser if the expiration time has elapsed.  This allows sites to mitigate the risk of compromise of in-chain SSL keys by using shorter-lived signatures.
-* "signature" is an ECDSA-P256-SHA256 signature over the 101 bytes of TACK_Signature from the "signature_type" up to the "signature" field.
+* "pin_expiration" is a uint32 encoding UNIX time / 60.  The pin will be discarded by a client if the expiration time has elapsed.  Upon successfully validating a TACK and performing the TLS handshake, the client should record the most-recently-seen value of "pin_expiration".
+* "pin_label" allows a single public key to be used with different TACK pins, since different pins can be assigned unique labels.  It is also used to match a TACK pin against a break signature.
+* "pin_key" is an elliptic curve public key on the NIST P-256 curve.
+* "sig_expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a client if the expiration time has elapsed.  Sites could mitigate the risk of SSL key compromise by using shorter-lived signatures.
+* "sig_generation" is a uint32 encoding UNIX time / 60.  A client should store the largest value of sig_generation it has seen for a given pin.  The signature will be rejected if its sig_generation is earlier than the stored value, and the current time is later than sig_generation.  This allows a site to revoke earlier generations of signatures, effective as of "sig_generation" time.  
+* "sig_target_sha256" is a SHA256 hash of either a SubjectPublicKeyInfo field from an X.509 certificate (if sig_type=v1_key), or an entire X.509 certificate (if sig_type=v1_cert) in the current SSL Certificate chain.
+* "signature" is an ECDSA-P256-SHA256 signature over the 49 bytes value consisting of TACK_Sig from the "sig_type" up to the "signature", followed by "pin_label".
 
 == Structure of TACK Break Signatures Extension
 
 {{{
 struct {
-	opaque pin_break_code[16];
-} TACK_Pin_Break_Code;
+    opaque break_label[8];
+    opaque break_signature[64];
+} TACK_Break_Sig;
 
 struct {
-	TACK_Pin_Break_code pin_break_codes<16..4096>
-} TACK_Pin_Break_Codes;
+   TACK_Break_Sig break_sigs<0...1440>
+} TACK_Break_Sigs;
 }}}
+
+* "break_signature" is an ECDSA-P256-SHA256 signature over the 8 bytes of a "pin_label" from the public key matching that label.
 
 == Details of TACK fields
 
@@ -150,7 +153,7 @@ octet string.  (NOTE: This differs from ECDSA-Sig-Value in [[SEC1|http://www.sec
 variable-length, and unnecessarily complex for this application, it
 was avoided).
 
-* The "pin_expiration" and "sig_expiration" fields specify a check that is applied to the current UTC time to determine whether the TACK Pin (or TACK Signature) should be accepted or rejected.  If the current UTC time, when converted to an integer via the algorithm in [[POSIX.1|http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap04.html#tag_04_14]], is less than the value pin_expiration*60 (or sig_expiration*60), the check passes and the structure is accepted.  Otherwise, the structure is rejected.
+* The "pin_expiration", "sig_expiration", and "sig_generation" fields specify a check that is applied to the current UTC time to determine whether the TACK Pin (or TACK Signature) should be accepted or rejected.  If the current UTC time, when converted to an integer via the algorithm in [[POSIX.1|http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap04.html#tag_04_14]], is less than the value pin_expiration*60 (or sig_expiration*60), the check passes and the structure is accepted.  Otherwise, the structure is rejected.
 
 == Editors
 
