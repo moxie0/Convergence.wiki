@@ -43,25 +43,23 @@ The TACK certificate extensions have been designed so that in the future they co
 
 We've set up test servers with superfluous certificates and - in light testing - did not see any browser compatibility problems.  See https://test1.trevp.net and https://test2.trevp.net.
 
-== Pinning an Out-Of-Chain Key
+== TACK Pins
 
-TACK provides a layer of indirection which allows sites to reduce trust in CAs and gives them the flexibility to switch CAs, while still allowing sites to provide end-entity certificates signed by CAs.  
+To use TACK, thoughtcrime.org would provide a TACK certificate which contains a v3 extension that contains a TACK public signing key.  This is a key that the site controls, and which can be used to sign any SubjectPublicKeyInfo or certificate in the site's certificate chain, including the site's end-entity certificate.
 
-To do this, thoughtcrime.org would provide a TACK certificate which contains a v3 extension that contains a public signing key.  This is a key that the site controls, and which can be used to sign any SubjectPublicKeyInfo or certificate in the site's certificate chain, including the site's end-entity certificate.  Since this public key and signature live in extensions in the TACK certificate, they are ignored by X.509 path processing and the site is free to continue having its end-entity certificates signed by CAs (or use self-signed certificates).  
-
-A client relying on this TACK Pin will ensure that all future certificate chains for thoughtcrime.org are provided with a TACK certificate containing a valid TACK signature.
+Upon processing the TACK structure, the client stores a local "pin" to the TACK public key and some associated data (e.g. expiration time).  A client relying on this TACK pin will ensure that all future certificate chains for thoughtcrime.org are provided with a TACK certificate containing a valid TACK signature matching the TACK pin.
 
 == TACK Pin Breaking
 
-A site might need to change its certificate chain in a way that violates an existing pin.  To allow this, TACK certificates may contain a list of "pin break signatures".  These are signed statements by a TACK public key disavowing a TACK pin.
+A site might wish to stop maintaining its TACK signatures, or may lose trust in and wish to revoke its TACK public key.  To do this, TACK certificates may contain a list of "pin break signatures".  These are signed statements by a TACK public key disavowing a TACK pin.
 
-In the future, if a browser contacts the site and detects a mismatch between a stored pin and the certificate chain, the browser will check the TACK certificate extension specifying a list of break signatures.  If one of the specified break signatures verifies against the stored pin, the browser will delete the pin and behave as if it was contacting the site for the first time (by checking with Convergence notaries).
+In the future, if a browser contacts the site and detects a mismatch between a stored pin and the certificate chain, the browser will check the TACK certificate extension specifying a list of break signatures.  If one of the specified break signatures verifies against the stored pin, the browser will delete the pin and behave as if it was contacting the site for the first time (e.g. by checking with Convergence notaries).
 
 If there is a pin mismatch and no break signature for the pin, the browser will reject the connection.
 
 == Structure of a TACK Certificate
 
-To recap, a TACK certificate has the standard X.509 structure with three optional extensions:
+To recap, a TACK certificate has the standard X.509 structure with two optional extensions:
 
 {{{
 X509 Certificate
@@ -77,82 +75,52 @@ X509 Certificate
       Public Key Algorithm
       Subject Public Key
    Extensions
-      TACK Pin             (Optional)
-      TACK Signature       (Optional)
-      TACK Pin Break Codes (Optional)
+      TACK                  (Optional)
+      TACK Break Signatures (Optional)
 }}}
 
-A TACK Pin without a TACK Signature is pinning an in-chain key.  When pinning an out-of-chain key, both the TACK Pin and TACK Signature are present.  A TACK Signature may be present without a TACK Pin if the pin has been asserted previously or through some other mechanism.
+The TACK structure contains the TACK pin and signature.
 
-If older pins have been broken then TACK Pin Break Codes is present.  TACK Pin Break Codes may appear by itself if the site wishes to break old pins but not create a new one.
+If older pins have been broken then TACK Break Signatures is present.  TACK Pin Break Signatures may appear by itself if the site wishes to break old pins but not create a new one.
 
 The following extension definitions use the SSL presentation language defined in RFC 2246.
 
-== Structure of TACK Pin Extension
+== Structure of TACK Extension
 
 {{{
-struct TACK_Pin_In_Chain {
-	uint32 pin_expiration;
-	opaque spki_sha256[32];
-};
-
-struct TACK_Pin_Out_Of_Chain {
-	uint32 pin_expiration;
-	opaque out_of_chain_key_sha256[32];
-};
-
-struct TACK_Break_SHA256 {
-	opaque commitment_sha256[32];
-};
-
-enum {in_chain(1), out_of_chain(2)} TACK_Pin_Type;
-
-enum {none(0), sha256(1)} TACK_Break_Type;
+enum {v1(1)} TACK_Pin_Type;
+enum {v1_key(1), v1_cert(2)} TACK_Sig_Type;
 
 struct {
-	TACK_Pin_Type pin_type;
-	select (pin_type) {
-		case in_chain: TACK_Pin_In_Chain;
-		case out_of_chain: TACK_Pin_Out_Of_Chain;
-	};
-	TACK_Break_Type break_type;
-	select (break_type) {
-		case sha256:  TACK_Break_SHA256;
-	};
+   TACK_Pin_Type pin_type;
+   uint32 pin_expiration;
+   opaque pin_label[8];
+   opaque pin_key[64];
 } TACK_Pin;
+
+struct TACK_Sig {
+   TACK_Sig_Type sig_type;
+   uint32 sig_expiration;
+   uint32 sig_generation;
+   opaque sig_target_sha256[32];
+   opaque signature[64];
+} TACK_Sig;
+
+struct {
+	TACK_Pin pin;
+	TACK_Sig sig;
+} TACK;
 }}}
 
-* "pin_expiration" is a uint32 encoding UNIX time / 60.  The pin will be rejected by a browser if the expiration time has elapsed.  This should be used for short-lived experimental deployment of pins.  Once a pin is deemed "production-worthy", the value should be set to 0xFFFFFFFF.
+* "pin_expiration" is a uint32 encoding UNIX time / 60.  The pin will be rejected by a browser if the expiration time has elapsed.
 * "spki_sha256" is a SHA256 hash of some SubjectPublicKeyInfo field from an X.509 certificate in the current SSL Certificate chain.
 * "out_of_chain_key_sha256" is a SHA256 hash of the "out_of_chain_key" field in this certificate's TACK Signature.
-* "commitment_sha256" is a SHA256 hash of some 16-byte pin-break code.
-
-== Structure of TACK Signature Extension
-
-{{{
-enum {ecdsa_p256_sha256(1)} TACK_Signature_Type;
-
-struct TACK_Signature_ECDSA_P256_SHA256 {
-	opaque out_of_chain_key[64];
-        opaque spki_sha256[32];
-	uint32 sig_expiration;
-	opaque signature[64];	
-};
-
-struct {
-	TACK_Signature_Type signature_type;
-	select (signature_type) {
-		case ecdsa_p256_sha256:  TACK_Signature_ECDSA_P256_SHA256;
-	};
-} TACK_Signature;
-}}}
-
 * "out_of_chain_key" is an EC public key on the NIST P-256 curve.
 * "spki_sha256" is a SHA256 hash of some SubjectPublicKeyInfo field from an X.509 certificate in the current SSL Certificate chain.
 * "sig_expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a browser if the expiration time has elapsed.  This allows sites to mitigate the risk of compromise of in-chain SSL keys by using shorter-lived signatures.
 * "signature" is an ECDSA-P256-SHA256 signature over the 101 bytes of TACK_Signature from the "signature_type" up to the "signature" field.
 
-== Structure of TACK Pin Break Codes Extension
+== Structure of TACK Break Signatures Extension
 
 {{{
 struct {
