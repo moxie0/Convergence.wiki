@@ -41,7 +41,7 @@ A certificate containing TACK information is merely included in the SSL/TLS Cert
 
 The TACK certificate extensions have been designed so that in the future they could be transmitted over TLS Extensions.  For the time being TACK certificates offer the simplest route to deployment since they do not require server operators to patch their TLS libraries.
 
-We've set up test servers with superfluous certificates and - in light testing - did not see any browser compatibility problems.  See https://test1.trevp.net and https://test2.trevp.net.
+We've set up a test server with a TACK and - in light testing - did not see any browser compatibility problems.  See https://test1.trevp.net.
 
 == TACK Pins
 
