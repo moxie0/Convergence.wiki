@@ -58,9 +58,9 @@ We've set up a test server with a TACK and - in light testing - did not see any 
 
 == TACK Pins
 
-To use TACK, thoughtcrime.org would provide a TACK certificate which contains a v3 extension that contains a TACK public signing key.  This is a key that the site controls, and which can be used to sign any SubjectPublicKeyInfo or certificate in the site's certificate chain, including the site's end-entity certificate.
+To use TACK, thoughtcrime.org would provide a TACK certificate which contains a TACK structure in a v3 extension.  The TACK contains a public key and signature.  The key is controlled by the site, and can be used to sign any SubjectPublicKeyInfo or certificate in the site's certificate chain, including the site's end-entity certificate.
 
-Upon processing the TACK structure, the client stores a local "pin" to the TACK public key and some associated data (e.g. expiration time).  A client relying on this TACK pin will ensure that all future certificate chains for thoughtcrime.org are provided with a TACK certificate containing a valid TACK signature matching the TACK pin.
+Upon processing the TACK, the client stores a hash of the TACK_Pin structure (below), and some associated data (e.g. pin expiration time, and a "generation" number for revoking earlier signatures).  A client relying on this TACK pin will ensure that all future certificate chains for thoughtcrime.org contain a TACK whose TACK_Pin matches the stored hash, and whose signature covers the site's certificate chain.
 
 == TACK Pin Breaking
 
