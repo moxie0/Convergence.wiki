@@ -13,8 +13,7 @@ network viewpoints.
 
 To eliminate the overhead of this notary contact and to provide
 security against global attacks, TACK provides a mechanism for sites
-to cryptographically sign their certificate changes, so that clients can verify certificate changes without relying on notaries.  This provides Convergence users even more efficient, reliable, and secure
-connections.
+to cryptographically sign their certificate changes.  This enables clients to verify certificate changes at TACK-enabled sites without relying on notaries, giving even more efficient, reliable, and secure connections.
 
 Non-Convergence clients can use TACK as well.  Without the full
 Convergence system, a client's initial connection to a site will have
