@@ -60,7 +60,7 @@ We've set up a test server with a TACK and - in light testing - did not see any 
 
 To use TACK, thoughtcrime.org would provide a TACK certificate which contains a TACK structure in a v3 extension.  The TACK contains a public key and signature.  The key is controlled by the site, and can be used to sign any SubjectPublicKeyInfo or certificate in the site's certificate chain, including the site's end-entity certificate.
 
-Upon processing the TACK, the client stores a hash of the TACK_Pin structure (below), and some associated data (e.g. pin expiration time, and a "generation" number for revoking earlier signatures).  A client relying on this TACK pin will ensure that all future certificate chains for thoughtcrime.org contain a TACK whose TACK_Pin matches the stored hash, and whose signature covers the site's certificate chain.
+Upon processing the TACK, the client stores a hash of the TACK_Pin structure (below), and some associated data (pin expiration time, and a "generation" number for revoking earlier signatures).  A client relying on this TACK pin will ensure that all future certificate chains for thoughtcrime.org contain a TACK whose TACK_Pin matches the stored hash, and whose signature covers the site's certificate chain.
 
 == TACK Pin Breaking
 
@@ -167,7 +167,7 @@ octet string.  (NOTE: This differs from ECDSA-Sig-Value in [[SEC1|http://www.sec
 variable-length, and unnecessarily complex for this application, it
 was avoided).
 
-* The "sig_expiration" field specifies a check that is applied to the current UTC time to determine whether the TACK Signature should be accepted or rejected.  If the current UTC time, when converted to an integer via the algorithm in [[POSIX.1|http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap04.html#tag_04_14]], is less than the value sig_expiration*60, the check passes and the structure is accepted.  Otherwise, the structure is rejected.
+* The "sig_expiration" field specifies a check that is applied to the current UTC time to determine whether the TACK Sig should be accepted or rejected.  If the current UTC time, when converted to an integer via the algorithm in [[POSIX.1|http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap04.html#tag_04_14]], is less than the value sig_expiration*60, the check passes and the structure is accepted.  Otherwise, the structure is rejected.
 
 == Editors
 
