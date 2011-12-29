@@ -4,11 +4,11 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 
 <table border=1>
 <tr>
-<td>Organization / Individual Name</td>
-<td>.notary Bundle Location</td>
-<td>Host Count</td>
-<td>Regions</td>
-<td>Operator's Email</td>
+<th>Organization / Individual Name</th>
+<th>.notary Bundle Location</th>
+<th>Host Count</th>
+<th>Regions</th>
+<th>Operator's Email</th>
 </tr>
 <tr>
 <td>Thoughtcrime Labs</td>
@@ -44,9 +44,9 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 
 <table border=1>
 <tr>
-<td>Organization / Individual Name</td>
-<td>.notary Bundle Location</td>
-<td>Operator's Email</td>
+<th>Organization / Individual Name</th>
+<th>.notary Bundle Location</th>
+<th>Operator's Email</th>
 </tr>
 <tr>
 <td>Watchcom Security Group AS</td>
@@ -104,12 +104,12 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 
 <table border=1>
 <tr>
-<td>Hostname</td>
-<td>.notary File URL</td>
-<td>Operator's email</td>
-<td>HTTP Port</td>
-<td>SSL Port</td>
-<td>Port 4242</td>
+<th>Hostname</th>
+<th>.notary File URL</th>
+<th>Operator's email</th>
+<th>HTTP Port</th>
+<th>SSL Port</th>
+<th>Port 4242</th>
 </tr>
 <tr>
 <td>https.to</td>
