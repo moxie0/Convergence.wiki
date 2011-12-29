@@ -7,30 +7,35 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>Organization / Individual Name</td>
 <td>.notary Bundle Location</td>
 <td>Host Count</td>
+<td>Regions</td>
 <td>Operator's Email</td>
 </tr>
 <tr>
 <td>Thoughtcrime Labs</td>
 <td><a href="https://ssl.thoughtcrime.org/convergence/thoughtcrime.notary">Trust Thoughtcrime Labs</a></td>
 <td>2</td>
+<td></td>
 <td>moxie[shift+2]thoughtcrime.org - 6D378882</td>
 </tr>
 <tr>
 <td>Qualys, Inc.</td>
 <td><a href="https://www.ssllabs.com/convergence/qualys-ha-convergence-bundle.notary">Trust Qualys</a></td>
 <td>2</td>
+<td></td>
 <td>convergence-notary[shift+2]qualys.com</td>
 </tr>
 <tr>
 <td>University of Twente (SNT), Netherlands</td>
 <td><a href="https://tilde.snt.utwente.nl/~syscom/snt.notary">Trust SNT</a></td>
 <td>2</td>
+<td>{NL,NL}</td>
 <td>maarten[shift+2]snt.utwente.nl - 14789500</td>
 </tr>
 <tr>
 <td>Open-NetworX.org, Germany</td>
 <td><a href="https://open-networx.org/opennetworx.notary">Trust Open-NetworX.org</a></td>
 <td>2</td>
+<td></td>
 <td>info[shift+2]open-networx.org - E6372D97</td>
 </tr>
 </table>
