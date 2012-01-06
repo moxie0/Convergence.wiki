@@ -20,7 +20,7 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <tr>
 <td>Qualys, Inc.</td>
 <td><a href="https://www.ssllabs.com/convergence/qualys-ha-convergence-bundle.notary">Trust Qualys</a></td>
-<td>2</td>
+<td>4</td>
 <td></td>
 <td>convergence-notary[shift+2]qualys.com</td>
 </tr>
