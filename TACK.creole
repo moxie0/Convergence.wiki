@@ -80,48 +80,43 @@ enum {v1(1)} TACK_Pin_Type;
 enum {v1_cert(1), v1_key(2)} TACK_Sig_Type;
 
 struct {
-   TACK_Pin_Type pin_type;
-   opaque pin_key[64];
-   opaque pin_label[8];
+   TACK_Pin_Type type;
+   opaque public_key[64];
+   opaque nonce[8];
 } TACK_Pin;
 
 struct TACK_Sig {
-   TACK_Sig_Type sig_type;
-   uint32 sig_expiration;
-   uint8  sig_generation;
-   opaque sig_target_sha256[32];
+   TACK_Sig_Type type;
+   uint8  generation;
+   uint32 expiration;
+   opaque target_sha256[32];
    opaque signature[64];
 } TACK_Sig;
 
 struct {
-	TACK_Pin pin;
-	TACK_Sig sig;
-	uint32 pin_duration;
+   TACK_Pin pin;
+   TACK_Sig sig;
+   uint32 duration;
 } TACK;
-}}}
 
-* "pin_key" is an elliptic curve public key on the NIST P-256 curve.
-* "pin_label" allows a single public key to be used with different TACK pins.
-* "sig_expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a client if the expiration time has elapsed.  Sites could mitigate the risk of SSL key compromise by using shorter-lived signatures.
-* "sig_generation" assigns each signature a generation.  A client should store the largest value of sig_generation it has seen for a given pin.  A signature will be rejected if its sig_generation is less than the stored value.  This allows a site to explicitly revoke earlier generations of signatures that have not yet expired.  Upon receiving a new value for sig_generation, the client should allow a 24 hour grace period before rejecting previous generations, to allow time for all servers in a large site to be updated.  
-* "sig_target_sha256" is a SHA256 hash of either a SubjectPublicKeyInfo field from an X.509 certificate (if sig_type=v1_key), or an entire X.509 certificate (if sig_type=v1_cert) in the current SSL Certificate chain.
-* "signature" is an ECDSA-P256-SHA256 signature over the entire TACK structure prior to the "signature" field.
-* "pin_duration" is a uint32 encoding a number of minutes.  The pin will be discarded by a client after this many minutes has elapsed.  Upon successfully validating a TACK and performing the TLS handshake, the client will updates its stored pin expiration time based upon pin_duration.
-
-
-== Structure of TACK Break Signatures Extension
-
-{{{
 struct {
    TACK_Pin pin;
    opaque break_signature[64];
 } TACK_Break_Sig;
 
 struct {
-  TACK_Break_Sig break_sigs<0...1370>
-} TACK_Break_Sigs;
+   TACK tack<0...179>   # 0 or 1 TACKs
+   TACK_Break_Sig break_sigs<0...1370>   # 0...10 Break Signatures
+} TACK_Extension;
 }}}
 
+* "public_key" is an elliptic curve public key on the NIST P-256 curve.
+* "nonce" allows a single public key to be used with different TACK pins.
+* "expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a client if the expiration time has elapsed.  Sites could mitigate the risk of SSL key compromise by using shorter-lived signatures.
+* "generation" assigns each signature a generation.  A client should store the largest generation it has seen for a given pin.  A signature will be rejected if its generation is less than the stored value.  This allows a site to explicitly revoke earlier generations of signatures that have not yet expired.  Upon receiving a new value for generation, the client should allow a 24 hour grace period before rejecting previous generations, to allow time for all servers in a large site to be updated.  
+* "target_sha256" is a SHA256 hash of either a SubjectPublicKeyInfo field from an X.509 certificate (if sig.type=v1_key), or an entire X.509 certificate (if sig.type=v1_cert) in the current SSL Certificate chain.
+* "signature" is an ECDSA-P256-SHA256 signature over the entire TACK structure prior to the "signature" field.
+* "duration" is a uint32 encoding a number of minutes.  The pin will be discarded by a client after this many minutes has elapsed.  Upon successfully validating a TACK and performing the TLS handshake, the client will updates its stored pin expiration time based upon pin_duration.
 * "break_signature" is an ECDSA-P256-SHA256 signature of the TACK_Pin.
 
 == Details of TACK fields
