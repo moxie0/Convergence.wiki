@@ -80,7 +80,7 @@ A site might wish to stop maintaining its TACK, or may lose trust in and wish to
 
 If a client contacts a site for which it has a pin, and the site either does not have a TACK, or the TACK is rejected by the pin, the client will check the break signatures (if any).  If one of the break signatures matches the pin's TACK_Key and is cryptographically valid, the client will discard the pin and behave as if it was contacting the site for the first time (e.g. by checking with Convergence notaries).
 
-If there is a pin failure and no break signature for the pin, the browser will reject the connection.
+If there is a pin failure and no break signature for the pin, the client will reject the connection.
 
 == Structure of TACK Extension
 
@@ -154,6 +154,19 @@ was avoided).
 Clients may include an extension of type "tack" in the (extended) client hello.  The "extension_data" field of this extension shall be empty.  A server may respond with an extension of type "tack".  The "extension_data" field of this extension shall contain a TACK_Extension.
 
 In case the server did not send an extension of type "tack", the client may examine the certificate chain for a TACK Certificate.  The TACK certificate is recognizable due to a Subject Name of "TACK" and the presence of an X.509v3 extension of "extnID"=1.3.6.1.4.1.38964.1 and "extnValue" containing a TACK_Extension.
+
+== TACK IDs
+
+To display TACK information in a consistent form, a "TACK ID" can be used to represent a TACK_Key.  For example:  "The site thoughtcrime.org authenticated with TACK ID = BJFVI.U5YFA.WXMIW.CQGFW.APVIF, generation = 7".
+
+A TACK ID is a base32 encoding of 5 bits TACK ID version (=0x01) followed by the first 120 bits of SHA256(TACK_Key), using the base32 alphabet ABCDEFGHIJKLMNPQRSTUVWXY13456789.  More examples:
+{{{
+B3LBX.KWYAP.A8CT1.4IFE8.JDQPT
+
+BUT93.HCELT.SU745.LA44H.WJFGF
+
+BYEYK.JL47T.RM67E.YK1JL.BATJ5
+}}}
 
 == Editors
 
