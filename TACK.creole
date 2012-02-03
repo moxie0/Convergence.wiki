@@ -27,7 +27,7 @@ TACK allows an SSL site to specify a TACK public key which the site will use to 
 
 This TACK key and its signatures are distinct from the SSL keys and signatures comprising the site's certificate chain.  TACK keys and signatures are ignored by non-TACK-aware clients.
 
-== Delivery Mechanism
+== Delivery Mechanisms
 
 The TACK key and signature, along with some associated data, are collectively known as a "TACK".  The TACK is packaged into a "TACK Extension".  This TACK Extension is asserted by the server, and validated by the client, as part of the SSL (or TLS) handshake.  There are two ways a TACK Extension can be sent from server to client:
  * As a TLS Extension to the ClientHello and ServerHello messages
@@ -58,17 +58,17 @@ VeriSign Level 1
 
 A superfluous "TACK Certificate" containing a TACK Extension is included in the SSL/TLS Certificate message (it is not strictly part of the chain, since it doesn't sign the other certificates).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK.
 
-== TACK Pins
+== TACKs
 
-To use TACK, thoughtcrime.org would provide a TACK certificate which contains a TACK structure in a v3 extension.  The TACK contains a public key and signature.  The key is controlled by the site, and can be used to sign any SubjectPublicKeyInfo or certificate in the site's certificate chain, including the site's end-entity certificate.
+To use TACK, thoughtcrime.org would create a TACK containing a public key and signature.  The TACK key is controlled by the site, and can be used to sign any SubjectPublicKeyInfo or certificate in the site's certificate chain, including the site's end-entity certificate.  When the site updates its certificate chain, it "updates" the TACK by replacing the signature.
 
-Upon processing the TACK, the client stores a hash of the TACK_Pin structure (below), and some associated data (pin expiration time, and a "generation" number for revoking earlier signatures).  A client relying on this TACK pin will ensure that all future certificate chains for thoughtcrime.org contain a TACK whose TACK_Pin matches the stored hash, and whose signature covers the site's certificate chain.
+Upon processing a TACK for the first time, the client stores a hash of the TACK_Pin structure (below), and some associated data (pin expiration time, and a "generation" number for revoking earlier signatures).  This stored data comprises a "pin".  A client relying on this pin will ensure that all future certificate chains for thoughtcrime.org are presented along with a TACK whose TACK_Pin matches the stored pin, and whose signature covers the site's certificate chain.
 
-== TACK Pin Breaking
+== TACK Break Signatures
 
-A site might wish to stop maintaining its TACK signatures, or may lose trust in and wish to revoke its TACK public key.  To do this, TACK certificates may contain a list of "pin break signatures".  These are signed statements by a TACK public key disavowing a TACK pin.
+A site might wish to stop maintaining its TACK, or may lose trust in and wish to revoke its TACK public key.  To do this, a TACK Extension may contain a list of "Break Signatures".  These are signed statements by a TACK public key disavowing a TACK pin.
 
-In the future, if a browser contacts the site and detects a mismatch between a stored pin and the certificate chain, the browser will check the TACK certificate extension specifying a list of break signatures.  If one of the break signatures verifies against the stored pin, the browser will delete the pin and behave as if it was contacting the site for the first time (e.g. by checking with Convergence notaries).
+If a browser contacts a site and detects a mismatch between a stored pin and the presented TACK, the browser will check the break signatures (if any).  If one of the break signatures matches, or "breaks" the stored pin, the browser will delete the pin and behave as if it was contacting the site for the first time (e.g. by checking with Convergence notaries).
 
 If there is a pin mismatch and no break signature for the pin, the browser will reject the connection.
 
