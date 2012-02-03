@@ -72,36 +72,9 @@ If a browser contacts a site and detects a mismatch between a stored pin and the
 
 If there is a pin mismatch and no break signature for the pin, the browser will reject the connection.
 
-== Structure of a TACK Certificate
-
-To recap, a TACK certificate has the standard X.509 structure with two optional extensions:
-
-{{{
-X509 Certificate
-   Version
-   Serial Number
-   Algorithm ID
-   Issuer ('TACK')
-   Validity
-      Not Before
-      Not After
-   Subject ('TACK')
-   Subject Public Key Info
-      Public Key Algorithm
-      Subject Public Key
-   Extensions
-      TACK                  (Optional)
-      TACK Break Signatures (Optional)
-}}}
-
-The TACK structure contains the TACK pin and signature.
-
-If older pins have been broken then TACK Break Signatures is present.  TACK Break Signatures may appear by itself if the site wishes to break old pins but not create a new one.
-
-The following extension definitions use the SSL presentation language defined in RFC 2246.
-
 == Structure of TACK Extension
 
+The following definitions use the SSL presentation language defined in RFC 2246.
 {{{
 enum {v1(1)} TACK_Pin_Type;
 enum {v1_cert(1), v1_key(2)} TACK_Sig_Type;
