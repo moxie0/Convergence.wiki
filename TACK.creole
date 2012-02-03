@@ -23,7 +23,7 @@ strongly protected.
 
 == Overview
 
-TACK allows an SSL site to advertise certificate requirements to clients which they must validate on subsequent connections.  In particular, TACK allows a site to specify a TACK public key which the site uses to sign some public key or certificate in the site's certificate chain.
+TACK allows an SSL site to specify a TACK public key which the site will use to sign its certificate chain.
 
 This TACK key and signature are distinct from the SSL keys and signatures comprising the site's certificate chain, and they are ignored by non-TACK-aware clients.
 
