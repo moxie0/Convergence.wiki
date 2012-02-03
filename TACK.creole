@@ -49,34 +49,51 @@ VeriSign Level 1
            ---> www.thoughtcrime.org
 }}}
 
-A superfluous "TACK Certificate" containing a TACK Extension is included in the SSL/TLS Certificate message (it is not strictly part of the chain, since it doesn't sign the other certificates).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK.
+A "TACK Certificate" containing a TACK Extension is included in the SSL/TLS Certificate message (it is not strictly part of the chain, since it doesn't sign the other certificates).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK.
 
 == TACKs
 
-To use TACK, thoughtcrime.org would create a TACK containing a public key and signature.  The TACK key is controlled by the site, and can be used to sign any SubjectPublicKeyInfo or certificate in the site's certificate chain, including the site's end-entity certificate.  When the site updates its certificate chain, it "updates" the TACK by replacing the signature.
+To use TACK, thoughtcrime.org would generate an ECDSA signing key, and use it to sign one of the SSL keys or certificates in its SSL certificate chain (for most cases, signing the end-entity certificate is best).  The TACK public key and signature are combined with some metadata into the site's "TACK", and delivered to the client via one of the methods discussed above.  When the site updates its certificate chain, it "updates" the TACK by replacing the signature.
 
-Upon processing a TACK for the first time, the client stores a hash of the TACK_Pin structure (below), and some associated data (pin expiration time, and a "generation" number for revoking earlier signatures).  This stored data comprises a "pin".  A client relying on this pin will ensure that all future certificate chains for thoughtcrime.org are presented along with a TACK whose TACK_Pin matches the stored pin, and whose signature covers the site's certificate chain.
+== Pins
 
-== TACK Break Signatures
+Upon encountering thoughtcrime.org's TACK for the first time, the client creates a "pin".  A pin is a data structure that is used to accept or reject future TACKs.  A pin consists of:
+ * A "TACK_Key" structure containing the site's public key (or a hash of TACK_Key).
+ * A "pin expiration" time at which the pin should be discarded.
+ * A "generation" number.  TACKs with earlier generations will be rejected.
+
+When the client encounters a future TACK for thoughtcrime.org, it checks that:
+ * The SSL/TLS handshake completes successfully
+ * The pin is non-expired.
+ * The TACK's TACK_Key matches the pin.
+ * The TACK's TACK_Sig contains a valid signature over some component of the site's SSL certificate chain.
+ * The TACK's TACK_Sig is non-expired.
+ * The TACK's TACK_Sig generation is not less than the pin's generation.
+
+If all these checks pass, the TACK is accepted, and the pin is updated:
+ * The pin's expiration is updated based on the TACK's "duration" value.
+ * The pin's generation is updated based on the TACK's "generation" value.
+
+== Break Signatures
 
 A site might wish to stop maintaining its TACK, or may lose trust in and wish to revoke its TACK public key.  To do this, a TACK Extension may contain a list of "Break Signatures".  These are signed statements by a TACK public key disavowing a TACK pin.
 
-If a browser contacts a site and detects a mismatch between a stored pin and the presented TACK, the browser will check the break signatures (if any).  If one of the break signatures matches, or "breaks" the stored pin, the browser will delete the pin and behave as if it was contacting the site for the first time (e.g. by checking with Convergence notaries).
+If a client contacts a site for which it has a pin, and the site either does not have a TACK, or the TACK is rejected by the pin, the client will check the break signatures (if any).  If one of the break signatures matches the pin's TACK_Key and is cryptographically valid, the client will discard the pin and behave as if it was contacting the site for the first time (e.g. by checking with Convergence notaries).
 
-If there is a pin mismatch and no break signature for the pin, the browser will reject the connection.
+If there is a pin failure and no break signature for the pin, the browser will reject the connection.
 
 == Structure of TACK Extension
 
 The following definitions use the SSL presentation language defined in RFC 2246.
 {{{
-enum {v1(1)} TACK_Pin_Type;
+enum {v1(1)} TACK_Key_Type;
 enum {v1_cert(1), v1_key(2)} TACK_Sig_Type;
 
 struct {
-   TACK_Pin_Type type;
+   TACK_Key_Type type;
    opaque public_key[64];
    opaque nonce[8];
-} TACK_Pin;
+} TACK_Key;
 
 struct TACK_Sig {
    TACK_Sig_Type type;
@@ -87,13 +104,13 @@ struct TACK_Sig {
 } TACK_Sig;
 
 struct {
-   TACK_Pin pin;
+   TACK_Key key;
    TACK_Sig sig;
    uint32 duration;
 } TACK;
 
 struct {
-   TACK_Pin pin;
+   TACK_Key key;
    opaque break_signature[64];
 } TACK_Break_Sig;
 
@@ -104,13 +121,13 @@ struct {
 }}}
 
 * "public_key" is an elliptic curve public key on the NIST P-256 curve.
-* "nonce" allows a single public key to be used with different TACK pins.
+* "nonce" randomizes the TACK_Key so that a single public key can be used with pins for different sites.
 * "expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a client if the expiration time has elapsed.  Sites could mitigate the risk of SSL key compromise by using shorter-lived signatures.
-* "generation" assigns each signature a generation.  A client should store the largest generation it has seen for a given pin.  A signature will be rejected if its generation is less than the stored value.  This allows a site to explicitly revoke earlier generations of signatures that have not yet expired.  Upon receiving a new value for generation, the client should allow a 24 hour grace period before rejecting previous generations, to allow time for all servers in a large site to be updated.  
+* "generation" assigns each signature a generation.  A client should store the largest generation it has seen for a given pin.  A signature will be rejected if its generation is less than the stored value.  This allows a site to explicitly revoke earlier generations of signatures that have not yet expired.  Upon receiving a new value for generation, the client should allow a 24 hour grace period before rejecting previous generations, to allow time for all servers in a large site to be updated.
 * "target_sha256" is a SHA256 hash of either a SubjectPublicKeyInfo field from an X.509 certificate (if sig.type=v1_key), or an entire X.509 certificate (if sig.type=v1_cert) in the current SSL Certificate chain.
 * "signature" is an ECDSA-P256-SHA256 signature over the entire TACK structure prior to the "signature" field.
-* "duration" is a uint32 encoding a number of minutes.  The pin will be discarded by a client after this many minutes has elapsed.  Upon successfully validating a TACK and performing the TLS handshake, the client will updates its stored pin expiration time based upon duration.
-* "break_signature" is an ECDSA-P256-SHA256 signature of the TACK_Pin.
+* "duration" is a uint32 encoding a number of minutes.  The pin will be discarded by a client after this many minutes has elapsed.  Upon successfully validating a TACK and performing the SSL/TLS handshake, the client will updates its stored pin expiration time to current time + duration.
+* "break_signature" is an ECDSA-P256-SHA256 signature of the TACK_Key.
 
 == Details of TACK fields
 
