@@ -29,7 +29,7 @@ This TACK key and its signatures are distinct from the SSL keys and signatures c
 
 == Delivery Mechanism
 
-The TACK key and signature, along with some associated data, are collectively known as a "TACK".  The TACK is packaged into a TACK Extension.  This TACK Extension is asserted by the server, and validated by the client, as part of the SSL (or TLS) handshake.  There are two ways a TACK Extension can be sent from server to client:
+The TACK key and signature, along with some associated data, are collectively known as a "TACK".  The TACK is packaged into a "TACK Extension".  This TACK Extension is asserted by the server, and validated by the client, as part of the SSL (or TLS) handshake.  There are two ways a TACK Extension can be sent from server to client:
  * As a TLS Extension to the ClientHello and ServerHello messages
  * As an X.509v3 Extension inside a "superfluous" certificate in the server's certificate chain.
 
