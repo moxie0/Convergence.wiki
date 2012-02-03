@@ -14,7 +14,7 @@ network viewpoints.
 TACK provides a way for clients to cryptographically verify 
 certificate changes without relying on notaries or CAs.  This provides
 security against global attacks, and improves efficiency and reliability
-by reducing notary communication.
+by reducing notary connections.
 
 Non-Convergence clients can use TACK as well.  Without Convergence, 
 a client's initial connection to a site will rely on existing 
@@ -23,15 +23,21 @@ strongly protected.
 
 == Overview
 
-TACK allows an SSL site to specify a TACK public key which the site will use to sign its certificate chain.
+TACK allows an SSL site to specify a TACK public key which the site will use to sign its certificate chain(s).
 
-This TACK key and signature are distinct from the SSL keys and signatures comprising the site's certificate chain, and they are ignored by non-TACK-aware clients.
+This TACK key and its signatures are distinct from the SSL keys and signatures comprising the site's certificate chain.  TACK keys and signatures are ignored by non-TACK-aware clients.
 
 == Delivery Mechanism
 
-Pinning of SSL certificates is something that should be asserted and validated at the SSL level.  In order to communicate a TACK assertion, the server includes a "superfluous" certificate in the SSL certificate chain that it presents to the user.
+The TACK key and signature, along with some associated data, are collectively known as a "TACK".  The TACK is packaged into a TACK Extension.  This TACK Extension is asserted by the server, and validated by the client, as part of the SSL (or TLS) handshake.  There are two ways a TACK Extension can be sent from server to client:
+ * As a TLS Extension to the ClientHello and ServerHello messages
+ * As an X.509v3 Extension inside a "superfluous" certificate in the server's certificate chain.
 
-For instance, a normal SSL certificate chain for an end-entity such as thoughtcrime.org might look like this:
+The first approach is the most standards-compliant, but requires software updates to the client and server.
+ 
+The second approach works as follows:  
+
+A normal SSL certificate chain for an end-entity such as thoughtcrime.org might look like this:
 {{{
 VeriSign Level 1
    |
@@ -39,7 +45,7 @@ VeriSign Level 1
            |
            ---> www.thoughtcrime.org
 }}}
-If thoughtcrime.org were to assert TACK rules, however, the certificate chain would look like this:
+If thoughtcrime.org were to present a TACK Extension, however, the certificate chain would look like this:
 
 {{{
 TACK Certificate (self-signed)
@@ -50,11 +56,7 @@ VeriSign Level 1
            ---> www.thoughtcrime.org
 }}}
 
-A certificate containing TACK information is merely included in the SSL/TLS Certificate message (it is not strictly part of the chain, since it doesn't sign anything other than itself).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK extensions.  
-
-The TACK certificate extensions have been designed so that in the future they could be transmitted over TLS Extensions.  For the time being TACK certificates offer the simplest route to deployment since they do not require server operators to patch their TLS libraries.
-
-We've set up a test server with a TACK and - in light testing - did not see any browser compatibility problems.  See https://test1.trevp.net.
+A superfluous "TACK Certificate" containing a TACK Extension is included in the SSL/TLS Certificate message (it is not strictly part of the chain, since it doesn't sign the other certificates).  Clients that do not understand TACK will simply ignore it, while clients that do understand TACK will parse it to interpret the TACK.
 
 == TACK Pins
 
