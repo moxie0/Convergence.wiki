@@ -41,7 +41,7 @@ VeriSign Level 1
 If thoughtcrime.org were to present a TACK Extension, however, the certificate chain would look like this:
 
 {{{
-TACK Certificate (self-signed)
+TACK Certificate (does not sign or chain to the preceding certificate)
 VeriSign Level 1
    |
    ---> VeriSign Intermediate CA
@@ -65,10 +65,10 @@ Upon encountering thoughtcrime.org's TACK for the first time, the client creates
 When the client encounters a future TACK for thoughtcrime.org, it checks that:
  * The SSL/TLS handshake completes successfully
  * The pin is non-expired.
- * The TACK's TACK_Key matches the pin.
+ * The TACK's TACK_Key is identical to the pin's TACK_Key.
  * The TACK's TACK_Sig contains a valid signature over some component of the site's SSL certificate chain.
  * The TACK's TACK_Sig is non-expired.
- * The TACK's TACK_Sig generation is not less than the pin's generation.
+ * The TACK's TACK_Sig generation is >= the pin's generation.
 
 If all these checks pass, the TACK is accepted, and the pin is updated:
  * The pin's expiration is updated based on the TACK's "duration" value.
