@@ -4,17 +4,14 @@
 
 The Convergence system is very effective at introducing clients to
 servers.  The Convergence client then caches the server's certificate
-for future use.
-
-If the cached certificate changes in the future, the client will
+for future use.  If the cached certificate changes in the future, the client will
 contact Convergence notaries.  This mitigates local attacks (the
 common case) but not global attacks which replace the server from all
-network viewpoints.
+network viewpoints.  
 
 TACK provides a way for clients to cryptographically verify 
 certificate changes without relying on notaries or CAs.  This provides
-security against global attacks, and improves efficiency and reliability
-by reducing notary connections.
+security against global attacks, and improves efficiency by reducing notary connections.
 
 Non-Convergence clients can use TACK as well.  Without Convergence, 
 a client's initial connection to a site will rely on existing 
@@ -23,9 +20,7 @@ strongly protected.
 
 == Overview
 
-TACK allows an SSL site to specify a TACK public key which the site will use to sign its certificate chain(s).
-
-This TACK key and its signatures are distinct from the SSL keys and signatures comprising the site's certificate chain.  TACK keys and signatures are ignored by non-TACK-aware clients.
+TACK allows an SSL site to specify a TACK public key which the site will use to sign its certificate chain(s).  This TACK key and its signatures are distinct from the SSL keys and signatures comprising the site's certificate chain.  TACK keys and signatures are ignored by non-TACK-aware clients.
 
 == Delivery Mechanisms
 
@@ -33,9 +28,7 @@ The TACK key and signature, along with some associated data, are collectively kn
  * As a TLS Extension to the ClientHello and ServerHello messages
  * As an X.509v3 Extension inside a "superfluous" certificate in the server's certificate chain.
 
-The first approach is the most standards-compliant, but requires software updates to the client and server.
- 
-The second approach works as follows:  
+The first approach is the most standards-compliant, but requires software updates to the client and server.  The second approach can be deployed on legacy servers, and can be supported in browsers via plugins.  It works as follows:  
 
 A normal SSL certificate chain for an end-entity such as thoughtcrime.org might look like this:
 {{{
