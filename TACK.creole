@@ -151,7 +151,7 @@ was avoided).
 
 == Details of TACK Extension Delivery
 
-Clients may include an extension of type "tack" in the (extended) client hello.  The "extension_data" field of this extension shall be empty.  A server MAY respond with an extension of type "tack".  The "extension_data" field of this extension shall contain a TACK_Extension.
+Clients may include an extension of type "tack" in the (extended) client hello.  The "extension_data" field of this extension shall be empty.  A server may respond with an extension of type "tack".  The "extension_data" field of this extension shall contain a TACK_Extension.
 
 In case the server did not send an extension of type "tack", the client may examine the certificate chain for a TACK Certificate.  The TACK certificate is recognizable due to a Subject Name of "TACK" and the presence of an X.509v3 extension of "extnID"=1.3.6.1.4.1.38964.1 and "extnValue" containing a TACK_Extension.
 
