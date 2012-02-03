@@ -11,15 +11,15 @@ contact Convergence notaries.  This mitigates local attacks (the
 common case) but not global attacks which replace the server from all
 network viewpoints.
 
-To eliminate the overhead of this notary contact and to provide
-security against global attacks, TACK provides a mechanism for sites
-to cryptographically sign their certificate changes.  This enables clients to verify certificate changes at TACK-enabled sites without relying on notaries, giving even more efficient, reliable, and secure connections.
+TACK provides a way for clients to cryptographically verify 
+certificate changes without relying on notaries or CAs.  This provides
+security against global attacks, and improves efficiency and reliability
+by reducing notary communication.
 
-Non-Convergence clients can use TACK as well.  Without the full
-Convergence system, a client's initial connection to a site will have
-to rely on existing browser security mechanisms.  However, subsequent
-connections will be strongly protected.
-
+Non-Convergence clients can use TACK as well.  Without Convergence, 
+a client's initial connection to a site will rely on existing 
+security mechanisms.  However, subsequent connections will be 
+strongly protected.
 
 == Overview
 
