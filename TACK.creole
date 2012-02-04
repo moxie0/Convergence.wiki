@@ -88,6 +88,7 @@ The following definitions use the SSL presentation language defined in RFC 2246.
 {{{
 enum {v1(1)} TACK_Key_Type;
 enum {v1_cert(1), v1_key(2)} TACK_Sig_Type;
+enum {v1(1)} TACK_Extension_Type;
 
 struct {
    TACK_Key_Type type;
@@ -95,7 +96,7 @@ struct {
    opaque nonce[8];
 } TACK_Key;
 
-struct TACK_Sig {
+struct {
    TACK_Sig_Type type;
    uint8  generation;
    uint32 expiration;
@@ -115,6 +116,7 @@ struct {
 } TACK_Break_Sig;
 
 struct {
+   TACK_Extension_Type type;
    TACK tack<0...179>   # 0 or 1 TACKs
    TACK_Break_Sig break_sigs<0...1370>   # 0...10 Break Signatures
 } TACK_Extension;
@@ -153,13 +155,13 @@ was avoided).
 
 Clients may include an extension of type "tack" in the (extended) client hello.  The "extension_data" field of this extension shall be empty.  A server may respond with an extension of type "tack".  The "extension_data" field of this extension shall contain a TACK_Extension.
 
-In case the server did not send an extension of type "tack", the client may examine the certificate chain for a TACK Certificate.  The TACK certificate is recognizable due to a Subject Name of "TACK" and the presence of an X.509v3 extension of "extnID"=1.3.6.1.4.1.38964.1 and "extnValue" containing a TACK_Extension.
+In case the server did not send an extension of type "tack", the client may examine the certificate chain for a TACK Certificate.  The TACK certificate is recognizable due to the presence of an X.509v3 extension of "extnID"=1.3.6.1.4.1.38964.1 and "extnValue" containing a TACK_Extension.
 
 == TACK IDs
 
 To display TACK information in a consistent form, a "TACK ID" can be used to represent a TACK_Key.  For example:  "The site thoughtcrime.org authenticated with TACK ID = BJFVI.U5YFA.WXMIW.CQGFW.APVIF, generation = 7".
 
-A TACK ID is a base32 encoding of 5 bits TACK ID version (=0x01) followed by the first 120 bits of SHA256(TACK_Key), using the base32 alphabet ABCDEFGHIJKLMNPQRSTUVWXY13456789.  More examples:
+A TACK ID is a base32 encoding of 5 bits TACK ID version (=0x01) followed by the first 120 bits of SHA256(TACK_Key), using the base32 alphabet "ABCDEFGHIJKLMNPQRSTUVWXY13456789".  More examples:
 {{{
 B3LBX.KWYAP.A8CT1.4IFE8.JDQPT
 
