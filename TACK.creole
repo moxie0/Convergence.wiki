@@ -112,7 +112,7 @@ struct {
 
 struct {
    TACK_Key key;
-   opaque break_signature[64];
+   opaque signature[64];
 } TACK_Break_Sig;
 
 struct {
@@ -127,9 +127,9 @@ struct {
 * "expiration" is a uint32 encoding UNIX time / 60.  The signature will be rejected by a client if the expiration time has elapsed.  Sites could mitigate the risk of SSL key compromise by using shorter-lived signatures.
 * "generation" assigns each signature a generation.  A client should store the largest generation it has seen for a given pin.  A signature will be rejected if its generation is less than the stored value.  This allows a site to explicitly revoke earlier generations of signatures that have not yet expired.  Upon receiving a new value for generation, the client should allow a 24 hour grace period before rejecting previous generations, to allow time for all servers in a large site to be updated.
 * "target_sha256" is a SHA256 hash of either a SubjectPublicKeyInfo field from an X.509 certificate (if sig.type=v1_key), or an entire X.509 certificate (if sig.type=v1_cert) in the current SSL Certificate chain.
-* "signature" is an ECDSA-P256-SHA256 signature over the entire TACK structure prior to the "signature" field.
+* "TACK_Sig.signature" is an ECDSA-P256-SHA256 signature over the entire TACK structure prior to the "signature" field.
 * "duration" is a uint32 encoding a number of minutes.  The pin will be discarded by a client after this many minutes has elapsed.  Upon successfully validating a TACK and performing the SSL/TLS handshake, the client will updates its stored pin expiration time to current time + duration.
-* "break_signature" is an ECDSA-P256-SHA256 signature of the TACK_Key.
+* "TACK_Break_Sig.signature" is an ECDSA-P256-SHA256 signature of the TACK_Key.
 
 == Details of TACK fields
 
