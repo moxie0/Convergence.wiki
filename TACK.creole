@@ -141,7 +141,7 @@ octet string.  (NOTE: This is equivalent to an uncompressed subjectPublicKey fro
 [[SEC1|http://www.secg.org/download/aid-780/sec1-v2.pdf]], except that the initial 0x04 byte from subjectPublicKey is
 omitted).
 
-* The signature fields "signature" and "break_signature" are each a pair of nonnegative integers (r,s) representing an ECDSA signature as defined in [[FIPS 186-3|http://csrc.nist.gov/publications/fips/fips186-3/fips_186-3.pdf]].  Each integer
+* The signature fields "signature" are each a pair of nonnegative integers (r,s) representing an ECDSA signature as defined in [[FIPS 186-3|http://csrc.nist.gov/publications/fips/fips186-3/fips_186-3.pdf]].  Each integer
 is less than 2^256.  Each integer is encoded as a 32-byte octet string
 using the Integer-to-Octet-String algorithm from [[SEC1|http://www.secg.org/download/aid-780/sec1-v2.pdf]], and these
 strings are concatenated with the r value first to produce a 64-byte
