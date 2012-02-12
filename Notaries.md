@@ -64,11 +64,6 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>dmccarney[shift+2]ccsl.carleton.ca</td>
 </tr>
 <tr>
-<td>DesertHail</td>
-<td><a href="https://deserthail.com/convergence/deserthail.notary">Trust DesertHail</a></td>
-<td>jbk[shift+2]deserthail.com</td>
-</tr>
-<tr>
 <td>Freie Re.de</td>
 <td><a href="https://freie-re.de/freie-rede.notary">Trust Freie-Re.de</a></td>
 <td>notary[shift+2]freie-re.de</td>
