@@ -171,14 +171,6 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>open</td>
 </tr>
 <tr>
-<td>notary.bitbureauet.dk</td>
-<td><a href="https://bitbureauet.dk/bitbureauet.notary">https://bitbureauet.dk/bitbureauet.notary</a></td>
-<td>notary[shift+2]bitbureauet.dk</td>
-<td>open</td>
-<td>open</td>
-<td>open</td>
-</tr>
-<tr>
 <td>notary.bigbrotherheavybombers.com</td>
 <td><a href="http://www.bigbrotherheavybombers.com/BigBrotherHeavyBombers.notary">http://bit.ly/oMPdL1</a></td>
 <td>Lcstyle[shift+2]gmail.com - 3F57B475</td>
