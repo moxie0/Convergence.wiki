@@ -75,7 +75,7 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 </tr>
 <tr>
 <td>krugar.de, Germany</td>
-<td><a href="https://notary.krugar.info/info.krugar.notary">Trust krugar.de</a></td>
+<td><a href="http://notary.krugar.info/info.krugar.notary">Trust krugar.de</a></td>
 <td>tor-admin[shift+2]krugar.de</td>
 </tr>
 <tr>
