@@ -49,6 +49,11 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <th>Operator's Email</th>
 </tr>
 <tr>
+<td>Filecrypt</td>
+<td><a href="https://www.filecrypt.ws/convergence.notary">Trust Filecrypt</a></td>
+<td>frank[shift+2]filecrypt.ws - <a href="https://www.filecrypt.ws/keys/fd2ea3e8.txt">FD2EA3E8</a></td>
+</tr>
+<tr>
 <td>Watchcom Security Group AS</td>
 <td><a href="https://www.watchcom.no/wsg.notary">Trust Watchcom</a></td>
 <td>ar[shift+2]watchcom.no</td>
