@@ -6,3 +6,4 @@ According to Moxie's speech at BlackHat 2011, citibank.com is supposedly broken,
 
 * Saferpay.com : https://www.saferpay.com/vt/Pay.asp
 * Chase Online : https://chaseonline.chase.com/
+* asstel Insurance : https://asstel.de/applications/fr/kontakt/Wizardfr-kontakt-20.do
