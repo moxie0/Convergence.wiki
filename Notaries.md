@@ -54,6 +54,11 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>frank[shift+2]filecrypt.ws - <a href="https://www.filecrypt.ws/keys/fd2ea3e8.txt">FD2EA3E8</a></td>
 </tr>
 <tr>
+<td>deprecate.de</td>
+<td><a href="https://deprecate.de/deprecate.notary">Trust deprecate.de</a></td>
+<td>t.haider[shift+2]deprecate.de - DC13A385</td>
+</tr>
+<tr>
 <td>Watchcom Security Group AS</td>
 <td><a href="https://www.watchcom.no/wsg.notary">Trust Watchcom</a></td>
 <td>ar[shift+2]watchcom.no</td>
