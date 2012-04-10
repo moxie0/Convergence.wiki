@@ -49,21 +49,6 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <th>Operator's Email</th>
 </tr>
 <tr>
-<td>Filecrypt</td>
-<td><a href="https://www.filecrypt.ws/convergence.notary">Trust Filecrypt</a></td>
-<td>frank[shift+2]filecrypt.ws - <a href="https://www.filecrypt.ws/keys/fd2ea3e8.txt">FD2EA3E8</a></td>
-</tr>
-<tr>
-<td>deprecate.de</td>
-<td><a href="https://deprecate.de/deprecate.notary">Trust deprecate.de</a></td>
-<td>t.haider[shift+2]deprecate.de - DC13A385</td>
-</tr>
-<tr>
-<td>Watchcom Security Group AS</td>
-<td><a href="https://www.watchcom.no/wsg.notary">Trust Watchcom</a></td>
-<td>ar[shift+2]watchcom.no</td>
-</tr>
-<tr>
 <td>Antagonism</td>
 <td><a href="https://www.antagonism.org/antagonism.notary">Trust Antagonism</a></td>
 <td>marlowe[shift+2]antagonism.org</td>
@@ -74,14 +59,19 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>dmccarney[shift+2]ccsl.carleton.ca</td>
 </tr>
 <tr>
+<td>deprecate.de</td>
+<td><a href="https://deprecate.de/deprecate.notary">Trust deprecate.de</a></td>
+<td>t.haider[shift+2]deprecate.de - DC13A385</td>
+</tr>
+<tr>
+<td>Filecrypt</td>
+<td><a href="https://www.filecrypt.ws/convergence.notary">Trust Filecrypt</a></td>
+<td>frank[shift+2]filecrypt.ws - <a href="https://www.filecrypt.ws/keys/fd2ea3e8.txt">FD2EA3E8</a></td>
+</tr>
+<tr>
 <td>Freie Re.de</td>
 <td><a href="https://freie-re.de/freie-rede.notary">Trust Freie-Re.de</a></td>
 <td>notary[shift+2]freie-re.de</td>
-</tr>
-<tr>
-<td>linuxservice.no</td>
-<td><a href="https://notary.linuxservice.no/linuxservice_no.notary">Trust linuxservice.no</a></td>
-<td>notary[shift+2]mail.linuxservice.no</td>
 </tr>
 <tr>
 <td>krugar.de, Germany</td>
@@ -89,9 +79,14 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>tor-admin[shift+2]krugar.de</td>
 </tr>
 <tr>
-<td>void.gr</td>
-<td><a href="http://void.gr/voidgr.notary">Trust void.gr</a></td>
-<td>notary[shift+2]void.gr</td>
+<td>linuxservice.no</td>
+<td><a href="https://notary.linuxservice.no/linuxservice_no.notary">Trust linuxservice.no</a></td>
+<td>notary[shift+2]mail.linuxservice.no</td>
+</tr>
+<tr>
+<td>Steve Crook</td>
+<td><a href="https://borks.org/borks.notary">borks.org</a></td>
+<td>steve[at]borks.org</td>
 </tr>
 <tr>
 <td>Technical University of Denmark, Department of Environmental Engineering</td>
@@ -99,9 +94,14 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>hmco[shift+2]env.dtu.dk</td>
 </tr>
 <tr>
-<td>Steve Crook</td>
-<td><a href="https://borks.org/borks.notary">borks.org</a></td>
-<td>steve[at]borks.org</td>
+<td>void.gr</td>
+<td><a href="http://void.gr/voidgr.notary">Trust void.gr</a></td>
+<td>notary[shift+2]void.gr</td>
+</tr>
+<tr>
+<td>Watchcom Security Group AS</td>
+<td><a href="https://www.watchcom.no/wsg.notary">Trust Watchcom</a></td>
+<td>ar[shift+2]watchcom.no</td>
 </tr>
 </table>
 
