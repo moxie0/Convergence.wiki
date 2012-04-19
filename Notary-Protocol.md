@@ -23,6 +23,9 @@ with the signature and all excess spaces and newlines removed. Basically
 the signed data is exactly `"{fingerprintList:[...]}"` where ... is replaced by
 the actual fingerprints.
 
+(**Note**: The above paragraph seems wrong for the current server implementation.
+ The format of the signed data is whatever json.dumps generates, and it actually generates unnecessary spaces (e.g. after ':' and ','))
+
 ```json
 {
   "fingerprintList":
