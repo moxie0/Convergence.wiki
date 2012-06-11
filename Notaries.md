@@ -25,13 +25,6 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>convergence-notary[shift+2]qualys.com</td>
 </tr>
 <tr>
-<td>University of Twente (SNT), Netherlands</td>
-<td><a href="https://tilde.snt.utwente.nl/~syscom/snt.notary">Trust SNT</a></td>
-<td>2</td>
-<td>{NL,NL}</td>
-<td>maarten[shift+2]snt.utwente.nl - 14789500</td>
-</tr>
-<tr>
 <td>Open-NetworX.org, Germany</td>
 <td><a href="https://open-networx.org/opennetworx.notary">Trust Open-NetworX.org</a></td>
 <td>2</td>
