@@ -153,14 +153,6 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>open</td>
 </tr>
 <tr>
-<td>notary.syndacon.com</td>
-<td><a href="https://sites.google.com/a/syndacon.com/www/files/syndacon.notary">https://sites.google.com/a/syndacon.com/www/files/syndacon.notary</a></td>
-<td>telarian[shift+2]syndacon.com</td>
-<td>open</td>
-<td>open</td>
-<td>open</td>
-</tr>
-<tr>
 <td>notary.pew.cc</td>
 <td><a href="http://files.pew.cc/notary.pew.cc.notary">http://files.pew.cc/notary.pew.cc.notary</a></td>
 <td>notary[shift+2]pew.cc</td>
