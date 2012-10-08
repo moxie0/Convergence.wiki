@@ -83,7 +83,7 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 </tr>
 <tr>
 <td>void.gr</td>
-<td><a href="http://void.gr/voidgr.notary">Trust void.gr</a></td>
+<td><a href="https://void.gr/voidgr.notary">Trust void.gr</a></td>
 <td>notary[shift+2]void.gr</td>
 </tr>
 <tr>
