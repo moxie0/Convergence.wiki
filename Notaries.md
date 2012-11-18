@@ -209,14 +209,6 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>open</td>
 </tr>
 <tr>
-<td>neofish.org</td>
-<td><a href="http://www.neofish.org/neo.notary">http://www.neofish.org/neo.notary</a></td>
-<td>lachlan[shift+2]neofish.org</td>
-<td>open</td>
-<td>open</td>
-<td>open</td>
-</tr>
-<tr>
 <td>secYOUre.com</td>
 <td><a href="http://convergence.secyoure.com/secyoure_notarybundle.notary">secYOUre Notary Bundle</a></td>
 <td>notary[shift+2]secYOUre.com</td>
