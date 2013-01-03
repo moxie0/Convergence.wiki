@@ -31,6 +31,13 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>DE&nbsp;(Frankfurt)<br />DE&nbsp;(Munich)</td>
 <td>info[shift+2]open-networx.org - E6372D97</td>
 </tr>
+<tr>
+<td>Lost Signal Networks</td>
+<td><a href="https://lostsig.net/lostsig.notary">Trust Lost Signal</a></td>
+<td>2</td>
+<td>CA (Montreal)<br />US (Arizona)</td>
+<td>admin[shift+2]lostsignalweb.com</td>
+</tr>
 </table>
 
 <h1>Low availability notaries</h1>
