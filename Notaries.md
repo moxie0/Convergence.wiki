@@ -59,11 +59,6 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>dmccarney[shift+2]ccsl.carleton.ca</td>
 </tr>
 <tr>
-<td>deprecate.de</td>
-<td><a href="https://deprecate.de/deprecate.notary">Trust deprecate.de</a></td>
-<td>t.haider[shift+2]deprecate.de - DC13A385</td>
-</tr>
-<tr>
 <td>Filecrypt</td>
 <td><a href="https://www.filecrypt.ws/convergence.notary">Trust Filecrypt</a></td>
 <td>frank[shift+2]filecrypt.ws - <a href="https://www.filecrypt.ws/keys/fd2ea3e8.txt">FD2EA3E8</a></td>
