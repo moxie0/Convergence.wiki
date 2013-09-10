@@ -25,13 +25,6 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>convergence-notary[shift+2]qualys.com</td>
 </tr>
 <tr>
-<td>Open-NetworX.org, Germany</td>
-<td><a href="https://open-networx.org/opennetworx.notary">Trust Open-NetworX.org</a></td>
-<td>2</td>
-<td>DE&nbsp;(Frankfurt)<br />DE&nbsp;(Munich)</td>
-<td>info[shift+2]open-networx.org - E6372D97</td>
-</tr>
-<tr>
 <td>Lost Signal Networks</td>
 <td><a href="https://lostsig.net/lostsig.notary">Trust Lost Signal</a></td>
 <td>2</td>
