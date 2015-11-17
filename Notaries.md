@@ -276,14 +276,6 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>open</td>
 </tr>
 <tr>
-<td>notary.khjk.org</td>
-<td><a href="http://www.khjk.org/khjk.notary">http://www.khjk.org/khjk.notary</a></td>
-<td>pesco[at]khjk.org - FFEA1913</td>
-<td>open (4280)</td>
-<td>open (42443)</td>
-<td>open</td>
-</tr>
-<tr>
 <td>notary.dc585.info</td>
 <td><a href="http://dc585.info/dc585.notary">
 http://dc585.info/dc585.notary</a></td>
