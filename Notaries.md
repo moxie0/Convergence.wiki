@@ -156,14 +156,6 @@ Select organizations or individuals that you trust to authenticate your SSL traf
 <td>open</td>
 </tr>
 <tr>
-<td>notary.bigbrotherheavybombers.com</td>
-<td><a href="http://www.bigbrotherheavybombers.com/BigBrotherHeavyBombers.notary">http://bit.ly/oMPdL1</a></td>
-<td>Lcstyle[at]gmail.com - 3F57B475</td>
-<td>open (4240)</td>
-<td>open (4243)</td>
-<td>open</td>
-</tr>
-<tr>
 <td>notary.lenss.nl</td>
 <td><a href="http://lenss.nl/lenssnl.notary">http://lenss.nl/lenssnl.notary</a></td>
 <td>notary[at]lenss.nl</td>
