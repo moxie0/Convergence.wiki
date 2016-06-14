@@ -1,5 +1,7 @@
 Select organizations or individuals that you trust to authenticate your SSL traffic below.
 
+--which of these are still operational? The two Qualsys servers appear to be down as of June, 2016--
+
 <h1>High Availability Notaries</h1>
 
 <table border=1>
